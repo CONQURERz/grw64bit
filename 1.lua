@@ -4092,7 +4092,7 @@ function _G.InitModMenuTab()
     local FakeTextMap = {
         [999000] = T(" MOD FREE Cẩn Thận Bị Lừa Mod Chủ Quyền", "SAMEER MENU"),
         [999001] = T("HIỂN THỊ (ESP)", "VISUALS (ESP) MENU"),
-    [999002] = T("AIMBOT GỐC & ĐẠN MENU", "NATIVE AIMBOT & BULLET TRACK"),
+   [999002] = T("AIMBOT GỐC & ĐẠN MENU", "NATIVE AIMBOT & BULLET TRACK"),
        [999003] = T("AIMBOT ROYAL - CUSTOM ( Aim Gần - Aim Scope )", "CUSTOM AIMBOT (Close & Scope)"),
        [999004] = T("HỖ TRỢ & ĐỒ HỌA", "SUPPORT & GRAPHICS"),
        [999005] = T("MOD SKIN DỄ BỊ", "MOD SKIN (MENU)"),
@@ -11152,6 +11152,17 @@ local ITEMS = {
     1400172, 1400173, 1400174, 1400175, 1400177, 1400179, 1400180, 1400228, 1400231, 1400233, 1400236, 1400237, 1400238, 1400242, 1400244,
     202408070, 202408071, 202408072, 202408073, 202408074, 202408075,
     1407905, 1407906, 1407907, 1407908, 1407909, 1407910, 1407911, 1407912, 1407913, 1407914, 1407915, 1407916, 1410585,
+    202408001, 202408003, 202408005, 202408009, 202408010, 202408011, 202408012, 202408013, 202408014, 202408015,
+    202408016, 202408017, 202408018, 202408019, 202408021, 202408022, 202408023, 202408024, 202408025, 202408026,
+    202408027, 202408028, 202408029, 202408030, 202408031, 202408032, 202408033, 202408034, 202408035, 202408036,
+    202408037, 202408038, 202408039, 202408040, 202408041, 202408042, 202408043, 202408044, 202408045, 202408046,
+    202408047, 202408048, 202408049, 202408050, 202408051, 202408052, 202408053, 202408054, 202408055, 202408056,
+    202408057, 202408058, 202408059, 202408060, 202408061, 202408062, 202408063, 202408064, 202408065, 202408066,
+    202408067, 202408068, 202408069, 202408070, 202408071, 202408072, 202408073, 202408074, 202408075, 202408076,
+    202408077, 202408078, 202408079, 202408080, 202408081, 202408082, 202408083, 202408084, 202408085, 202408086,
+    202408087, 202408088, 202408089, 202408090, 202408091, 202408092, 202408093, 202408094, 202408095, 202408096,
+    202408097, 202408098, 202408099, 202408100, 202408101, 202408102, 202501001, 202501002, 202501003, 202501004,
+    202501005, 202501006, 202501007, 202501008, 202501009, 202501010, 202501011,
     -- ==============================================================================
     -- 1. SÚNG NÂNG CẤP (CHỈ LẤY CẤP ĐỘ CAO NHẤT CỦA TỪNG KHẨU SÚNG)
     -- ==============================================================================
@@ -12147,6 +12158,9 @@ local ITEMS = {
     4151077, -- Máy Bay
     4151078, -- Tàu Lượn Hải Mã Sắt
     4151079, -- Tàu Lượn Đôi Cánh Thế Giới Ngầm
+    1105001088,
+    1104003053,
+    1101001089,
     4151080, -- Ván Trượt Cycle 7
     4151083, -- Dù Lượn Long Cốt
     4151084, -- Hồng Hỏa Diệm - Kar98 (Cấp 8)
@@ -12641,6 +12655,7 @@ local ITEMS = {
         -- [ BALO, MŨ & DÙ LƯỢN ]
     1501001024, -- Balo Bá Tước
     1502001014, -- Mũ Đinh
+    1502001014,
     1502001439, -- mũ vương miện
     1502001069, -- mũ cương thi
     1502001023, -- mũ băng
@@ -12652,6 +12667,15 @@ local ITEMS = {
     1404191, -- quần bộ hành
     1405128, 1405129, 140224445, 140224445, -- crew
     1407961, 1407962, 1407963, 1407964, 1407965, 1407966, 1407967, 1407968, 1407969, 1407970, 1407971, 1502001508, 1502002508, 1502003508, 1411134, 1411133, 1411135, 1403771, 1403770, 1407994, 1407993, 1101006106, 1101006098, 4151145, 1903230, 1903231, 1903232, 1908117, 1908118, 1908119, 19116002, 19116003, 19116004, 1961070, 1961071, 1961072, 1961073, 1408045, 1408038, 1407990,1407922, -- Trang Phục Nữ Thần Ái Tình
+    1903233, -- New
+    1903234, -- New
+    1408136,
+    1908130,
+    1915032,
+    1961144,
+    1915033,
+    1408079,
+    1105002106,
     1407704, -- Trang Phục Cô Dâu Tinh Quái
     1400782, -- Trang phục băng tuyết
     1407614, -- Trang Phục Optimus Prime Transformers
@@ -19587,155 +19611,2358 @@ end)
 
 -- ==============================================================================
 -- ================= BẮT ĐẦU LOGIC MOD EMOTE (CHỈ INGAME - 0% DROP FPS) =========
--- ==============================================================================
-pcall(function()
-    local QuickExpressionUtils = require("GameLua.Mod.BaseMod.Client.Emote.QuickExpressionUtils")
+-- ══════════════════════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════════════════════════
+-- FRAME + AVATAR + BG + CARTE + GOLD NAME — Fake Visual (toggle + rotate)
+-- Toggle optional: default ON. Explicit false karne pe hi off.
+-- ══════════════════════════════════════════════════════════════════════
+_G.FrameAvatarFake = _G.FrameAvatarFake or {
+    Installed     = false,
+    TickerRunning = false,
+    RotateRunning = false,
+    RetryTimer    = false,
+    OrigHooks     = {},
+    FrameIDs      = { 2002901 },
+    AvatarIDs     = { 30397 },
+    Config = {
+        SELF_BG_ID    = 61510007,
+        SELF_CARTE_ID = 61100110,
+        GOLD_PLAN_ID  = 61910001,
+        SWAP_LIST = {
+            [61510000] = 61510008,
+            [61100001] = 61100110,
+            [61300001] = 61300043,
+            [61200001] = 61200087,
+        },
+        FrameMode      = "random",
+        FrameIndex     = 1,
+        FrameRotateSec = 5,
+        CurrentFrameID = 2002901,
+        AvatarMode      = "off",
+        AvatarIndex     = 1,
+        AvatarRotateSec = 5,
+        CurrentAvatarID = 30397,
+    },
+}
 
-    -- Danh sách ID Hành Động VIP
-    local EXTRA_EMOTES = {
-          -- [ HÀNH ĐỘNG ]
-    12201301, -- Hành động Sát thủ Gothic
-    12216101, -- Hành động Võ sĩ Huyết Ưng
-    12212201, -- Hành động Sát thủ Cực Ám
-    12219207, -- Hành động Đại tướng Thiên Ngưu
-    12209001, -- Hành động Võ sĩ (Samurai)
-    12219561, -- Hành động Áo choàng Đỏ thẫm
-    12210001, -- Hành động Cái chạm của Tử thần
-    12219022, -- Hành động Thiết vệ Gai góc
-    12208801, -- Hành động Dũng sĩ Bán thần
-    12210801, -- Hành động Thợ săn Vỏ bạc
-    12200701, -- Hành động Du hành Không thời gian
-    12219242, -- Hành động Dạo bước Bầu trời
-    12206001, -- Hành động Hoa linh Đồng xanh
-    12205401, -- Hành động Vua của muôn thú
-    12205201, -- Hành động Trái tim Cự thú
-    12212601, -- Hành động Sát lục Thần bí
-    12205601, -- Hành động Linh hồn Cự thú
-    12219208, -- Hành động Hầu vương Cyber
-    12212001, -- Hành động Võ thánh
-    12206801, -- Hành động Hải long Thần bí
-    12209801, -- Hành động Ngự linh sư
-    12211401, -- Hành động Nữ phù thủy Băng tuyết
-    12207001, -- Hành động Du hành Biển sao
-    12211801, -- Hành động Chúa tể Trật tự
-    12207901, -- Hành động Hải vương Quyến rũ
-    12203401, -- Hành động Kỷ niệm Ảo ảnh
-    12204001, -- Hành động Chú hề (Ngày Cá tháng Tư)
-    12201801, -- Hành động Người bảo vệ Vùng tuyết
-    12215601, -- Hành động Siêu nhân Hằng tinh
-    12215532, -- Hành động Lãnh chúa Ngọn lửa
-    12213201, -- Hành động Kế hoạch Ngày mai
-    12215529, -- Hành động Kỵ sĩ Đua xe
-    12219053, -- Hành động Nữ hoàng Trân bảo
-    12204601, -- Hành động Thiên hạ Bố võ
-    12215701, -- Hành động Hành tinh Vượn người
-    12219003, -- Hành động Bóng tối Thần linh
-    12219004, -- Hành động Ngân hồn Rực lửa
-    12219009, -- Hành động Mê hoặc Rực lửa
-    12219216, -- Hành động Tế tư Héo úa
+do
+local F = _G.FrameAvatarFake
+
+F.PERM = 2147483647 -- permanent timestamp (year 2038)
+
+F.On = function()
+    local lc = _G.LexusConfig
+    if lc and lc.FakeFrameAvatar == false then return false end
+    return true
+end
+
+F.IsSelfUid = function(uid)
+    local l = DataMgr and DataMgr.roleData and tonumber(DataMgr.roleData.uid)
+    return l and tostring(uid) == tostring(l)
+end
+
+F.Req = function(p)
+    local ok, m = pcall(require, p)
+    return ok and m or nil
+end
+
+F.GetTicker = function()
+    if _G.Mytimer_ticker then return _G.Mytimer_ticker end
+    if _G.timer_ticker   then return _G.timer_ticker   end
+    local ok, t = pcall(require, "common.time_ticker")
+    if ok and t and t.AddTimerLoop then
+        _G.timer_ticker = t
+        return t
+    end
+end
+
+F.PickFrame = function()
+    local list = F.FrameIDs
+    if not list or #list == 0 then return 0 end
+    local c = F.Config
+    local mode = c.FrameMode or "off"
+    if mode == "off" then return 0 end
+    if mode == "fixed" then
+        local i = math.max(1, math.min(#list, tonumber(c.FrameIndex) or 1))
+        return list[i]
+    end
+    if mode == "random" then
+        return list[math.random(1, #list)]
+    end
+    c.FrameIndex = ((tonumber(c.FrameIndex) or 0) % #list) + 1
+    return list[c.FrameIndex]
+end
+
+F.PickAvatar = function()
+    local list = F.AvatarIDs
+    if not list or #list == 0 then return 0 end
+    local c = F.Config
+    local mode = c.AvatarMode or "off"
+    if mode == "off" then return 0 end
+    if mode == "fixed" then
+        local i = math.max(1, math.min(#list, tonumber(c.AvatarIndex) or 1))
+        return list[i]
+    end
+    if mode == "random" then
+        return list[math.random(1, #list)]
+    end
+    c.AvatarIndex = ((tonumber(c.AvatarIndex) or 0) % #list) + 1
+    return list[c.AvatarIndex]
+end
+
+F.HookData = function()
+    if F.OrigHooks.dtSwap then return true end
+    if type(CDataTable) ~= "table" or type(CDataTable.GetTableData) ~= "function" then
+        return false
+    end
+    local orig = CDataTable.GetTableData
+    F.OrigHooks.dtSwap = orig
+    CDataTable.GetTableData = function(tblName, id, ...)
+        if F.On() then
+            local swapTo = F.Config.SWAP_LIST[tonumber(id)]
+            if swapTo then
+                local ok, cfg = pcall(orig, tblName, swapTo, ...)
+                if ok and cfg then return cfg end
+            end
+        end
+        return orig(tblName, id, ...)
+    end
+    return true
+end
+
+F.HookBG = function()
+    if F.OrigHooks.bgSelf and F.OrigHooks.bgPlayer then return true end
+    if not (ModuleManager and ModuleManager.GetModule and ModuleManager.LobbyModuleConfig) then
+        return false
+    end
+    local ok, m = pcall(ModuleManager.GetModule, ModuleManager.LobbyModuleConfig.logic_roleInfo_background)
+    if not ok or type(m) ~= "table" then return false end
+
+    if not F.OrigHooks.bgSelf and type(m.GetSelfRoleInfoBGID) == "function" then
+        local orig = m.GetSelfRoleInfoBGID
+        F.OrigHooks.bgSelf = orig
+        m.GetSelfRoleInfoBGID = function(self, ...)
+            if F.On() then return F.Config.SELF_BG_ID end
+            return orig(self, ...)
+        end
+    end
+    if not F.OrigHooks.bgPlayer and type(m.GetPlayerRoleInfoBGID) == "function" then
+        local orig = m.GetPlayerRoleInfoBGID
+        F.OrigHooks.bgPlayer = orig
+        m.GetPlayerRoleInfoBGID = function(self, uid, ...)
+            if F.On() and F.IsSelfUid(uid) then return F.Config.SELF_BG_ID end
+            return orig(self, uid, ...)
+        end
+    end
+    return F.OrigHooks.bgSelf ~= nil and F.OrigHooks.bgPlayer ~= nil
+end
+
+F.HookCarte = function()
+    if F.OrigHooks.carte then return true end
+    local sc = F.Req("client.slua.logic.lobby.Left.logic_social_card")
+    if type(sc) ~= "table" or type(sc.GetCarteFrameEquipIdByProfile) ~= "function" then
+        return false
+    end
+    local orig = sc.GetCarteFrameEquipIdByProfile
+    F.OrigHooks.carte = orig
+    sc.GetCarteFrameEquipIdByProfile = function(profile, ...)
+        if F.On() and profile and type(profile) == "table" and F.IsSelfUid(profile.uid) then
+            return F.Config.SELF_CARTE_ID
+        end
+        return orig(profile, ...)
+    end
+    return true
+end
+
+F.HookNick = function()
+    if F.OrigHooks.nick then return true end
+    if not (ModuleManager and ModuleManager.GetModule and ModuleManager.CommonModuleConfig) then
+        return false
+    end
+    local ok, mgr = pcall(ModuleManager.GetModule, ModuleManager.CommonModuleConfig.NicknameColorManager)
+    if not ok or type(mgr) ~= "table" or type(mgr.GetUserData) ~= "function" then
+        return false
+    end
+    local orig = mgr.GetUserData
+    F.OrigHooks.nick = orig
+    mgr.GetUserData = function(self, UID)
+        if F.On() and F.IsSelfUid(UID) then return F.Config.GOLD_PLAN_ID end
+        return orig(self, UID)
+    end
+    return true
+end
+
+-- NEW: hook avatar-frame getters so server overwrite of roleData pe
+-- UI still fake id hi padhe. roleData seedha write karne ke bajaye
+-- getter bypass = frame kabhi "removed" nahi dikhega.
+F.HookFrameGetters = function()
+    if F.OrigHooks.frameGetters then return true end
+    local ok, af = pcall(require, "client.slua.logic.roleInfo.logic_RoleInfoAvatarFrame")
+    if not ok or type(af) ~= "table" then return false end
+
+    local names = {
+        "GetCurAvatarFrameID", "GetCurAvatarBoxID", "GetEquipFrameId",
+        "GetCurFrameId", "GetEquipAvatarBoxId", "GetAvatarBoxId",
+        "GetCurAvatarBox", "GetEquipFrame",
+    }
+    F.OrigHooks.frameGetters = {}
+    local count = 0
+    for _, name in ipairs(names) do
+        if type(af[name]) == "function" then
+            local orig = af[name]
+            F.OrigHooks.frameGetters[name] = orig
+            af[name] = function(...)
+                if F.On() then
+                    local id = tonumber(F.Config.CurrentFrameID) or 0
+                    if id > 0 then return id end
+                end
+                return orig(...)
+            end
+            count = count + 1
+        end
+    end
+    return count > 0
+end
+
+F.HookAvatarGetters = function()
+    if F.OrigHooks.avatarGetters then return true end
+    local ok, av = pcall(require, "client.slua.logic.roleInfo.logic_roleInfo_Avatar")
+    if not ok or type(av) ~= "table" then return false end
+
+    local names = {
+        "GetCurHeadIcon", "GetCurAvatarId", "GetCurHeadportrait",
+        "GetCurHeadId", "GetHeadIconId", "GetEquipAvatarId",
+    }
+    F.OrigHooks.avatarGetters = {}
+    local count = 0
+    for _, name in ipairs(names) do
+        if type(av[name]) == "function" then
+            local orig = av[name]
+            F.OrigHooks.avatarGetters[name] = orig
+            av[name] = function(...)
+                if F.On() then
+                    local id = tonumber(F.Config.CurrentAvatarID) or 0
+                    if id > 0 then return id end
+                end
+                return orig(...)
+            end
+            count = count + 1
+        end
+    end
+    return count > 0
+end
+
+F.Apply = function()
+    if not F.On() then return end
+    if not (DataMgr and DataMgr.roleData) then return end
+    local rd = DataMgr.roleData
+    local c  = F.Config
+    local changed = false
+
+    local frameID = tonumber(c.CurrentFrameID) or 0
+    if frameID > 0 then
+        local cur = tonumber(rd.cur_avatar_box_id) or 0
+        if cur ~= frameID then
+            pcall(function() rd.cur_avatar_box_id = frameID end)
+            changed = true
+        end
+        -- FIX 1: expire_time = 1 = 1970 = expired. permanent set karo.
+        pcall(function()
+            local af = require("client.slua.logic.roleInfo.logic_RoleInfoAvatarFrame")
+            if af then
+                af.AvatarFrameList = af.AvatarFrameList or {}
+                af.AvatarFrameList[frameID] = af.AvatarFrameList[frameID] or {}
+                af.AvatarFrameList[frameID].expire_time = F.PERM
+                af.AvatarFrameList[frameID].expireTime = F.PERM
+                af.AvatarFrameList[frameID].end_time   = F.PERM
+                af.AvatarFrameList[frameID].endTime    = F.PERM
+                af.HasGet = true
+                af._hasGotData = true
+            end
+        end)
+    end
+
+    local avatarID = tonumber(c.CurrentAvatarID) or 0
+    if avatarID > 0 then
+        local want = tostring(avatarID)
+        if tostring(rd.headIconUrl) ~= want then
+            pcall(function() rd.headIconUrl = want end)
+            changed = true
+            pcall(function()
+                local big = require("client.slua.logic.roleInfo.logic_roleInfo_BigAvatar")
+                if big and big.RefreshBigImage then big.RefreshBigImage(want) end
+            end)
+        end
+        pcall(function()
+            local av = require("client.slua.logic.roleInfo.logic_roleInfo_Avatar")
+            if av then
+                av.HeadportraitList = av.HeadportraitList or {}
+                -- FIX 4: 1 ki jagah permanent marker
+                if av.HeadportraitList[want] == nil or av.HeadportraitList[want] == 1 then
+                    av.HeadportraitList[want] = F.PERM
+                end
+            end
+        end)
+    end
+
+    if changed then
+        pcall(function()
+            if EVENTTYPE_ROLEINFO and EVENTID_ROLEINFO_UPDATE_AVATAR_FRAME_INFO then
+                EventSystem:postEvent(EVENTTYPE_ROLEINFO, EVENTID_ROLEINFO_UPDATE_AVATAR_FRAME_INFO)
+            end
+            if EVENTTYPE_ROLEINFO and EVENTID_ROLEINFO_UPDATE_HEAD_INFO then
+                EventSystem:postEvent(EVENTTYPE_ROLEINFO, EVENTID_ROLEINFO_UPDATE_HEAD_INFO, rd.headIconUrl)
+            end
+            if EVENTTYPE_ROLEINFO and EVENTID_ROLEINFO_UPDATE_USE_AVATAR then
+                EventSystem:postEvent(EVENTTYPE_ROLEINFO, EVENTID_ROLEINFO_UPDATE_USE_AVATAR)
+            end
+            if EVENTTYPE_LOBBY and EVENTID_UPDATE_LOBBY_AVATAR then
+                EventSystem:postEvent(EVENTTYPE_LOBBY, EVENTID_UPDATE_LOBBY_AVATAR)
+            end
+            if EVENTTYPE_LOBBY_SOCIAL and EVENTID_LOBBY_SOCIAL_UPDATE_HEAD_ICON then
+                EventSystem:postEvent(EVENTTYPE_LOBBY_SOCIAL, EVENTID_LOBBY_SOCIAL_UPDATE_HEAD_ICON)
+            end
+        end)
+    end
+end
+
+F.StartRotator = function()
+    if F.RotateRunning then return end
+    local tk = F.GetTicker()
+    if not (tk and tk.AddTimerLoop) then return end
+    F.RotateRunning = true
+
+    tk.AddTimerLoop(0, function()
+        if not F.On() then return end
+        local id = F.PickFrame()
+        -- FIX 5: 0 guard (0 truthy hai Lua me)
+        if id and id > 0 and id ~= F.Config.CurrentFrameID then
+            F.Config.CurrentFrameID = id
+        end
+    end, -1, tonumber(F.Config.FrameRotateSec) or 5)
+
+    tk.AddTimerLoop(0, function()
+        if not F.On() then return end
+        local id = F.PickAvatar()
+        if id and id > 0 and id ~= F.Config.CurrentAvatarID then
+            F.Config.CurrentAvatarID = id
+        end
+    end, -1, tonumber(F.Config.AvatarRotateSec) or 5)
+end
+
+F.Install = function()
+    if F.Installed then return true end
+
+    local done = true
+    if not F.HookData()          then done = false end
+    if not F.HookBG()            then done = false end
+    if not F.HookCarte()         then done = false end
+    if not F.HookNick()          then done = false end
+    if not F.HookFrameGetters()  then done = false end
+    if not F.HookAvatarGetters() then done = false end
+
+    if done then
+        F.Installed = true
+        pcall(F.Apply)
+    else
+        if not F.RetryTimer then
+            local tk = F.GetTicker()
+            if tk and tk.AddTimerLoop then
+                F.RetryTimer = true
+                tk.AddTimerLoop(3, function()
+                    if F.Installed then return end
+                    if F.HookData() and F.HookBG() and F.HookCarte()
+                       and F.HookNick() and F.HookFrameGetters() and F.HookAvatarGetters() then
+                        F.Installed = true
+                        pcall(F.Apply)
+                    end
+                end, 200, 1)
+            end
+        end
+    end
+
+    pcall(F.StartRotator)
+
+    if not F.TickerRunning then
+        local tk = F.GetTicker()
+        if tk and tk.AddTimerLoop then
+            F.TickerRunning = true
+            -- FIX 3: 0.5s -> 0.2s. server push aur reapply ke beech gap kam.
+            tk.AddTimerLoop(0.2, function()
+                if not F.On() then return end
+                local okF, inFight = pcall(function()
+                    return GameStatus and GameStatus.IsInFightingStatus and GameStatus.IsInFightingStatus()
+                end)
+                if okF and inFight then return end
+                pcall(F.Apply)
+            end, -1, 0.2)
+        end
+    end
+    return F.Installed
+end
+
+F.Uninstall = function()
+    pcall(function()
+        if F.OrigHooks.dtSwap and CDataTable then
+            CDataTable.GetTableData = F.OrigHooks.dtSwap
+        end
+    end)
+    pcall(function()
+        if ModuleManager and ModuleManager.LobbyModuleConfig then
+            local ok, m = pcall(ModuleManager.GetModule, ModuleManager.LobbyModuleConfig.logic_roleInfo_background)
+            if ok and m then
+                if F.OrigHooks.bgSelf   then m.GetSelfRoleInfoBGID   = F.OrigHooks.bgSelf   end
+                if F.OrigHooks.bgPlayer then m.GetPlayerRoleInfoBGID = F.OrigHooks.bgPlayer end
+            end
+        end
+    end)
+    pcall(function()
+        local sc = F.Req("client.slua.logic.lobby.Left.logic_social_card")
+        if sc and F.OrigHooks.carte then
+            sc.GetCarteFrameEquipIdByProfile = F.OrigHooks.carte
+        end
+    end)
+    pcall(function()
+        if ModuleManager and ModuleManager.CommonModuleConfig then
+            local ok, mgr = pcall(ModuleManager.GetModule, ModuleManager.CommonModuleConfig.NicknameColorManager)
+            if ok and mgr and F.OrigHooks.nick then
+                mgr.GetUserData = F.OrigHooks.nick
+            end
+        end
+    end)
+    pcall(function()
+        local ok, af = pcall(require, "client.slua.logic.roleInfo.logic_RoleInfoAvatarFrame")
+        if ok and af and F.OrigHooks.frameGetters then
+            for name, orig in pairs(F.OrigHooks.frameGetters) do af[name] = orig end
+        end
+    end)
+    pcall(function()
+        local ok, av = pcall(require, "client.slua.logic.roleInfo.logic_roleInfo_Avatar")
+        if ok and av and F.OrigHooks.avatarGetters then
+            for name, orig in pairs(F.OrigHooks.avatarGetters) do av[name] = orig end
+        end
+    end)
+    F.OrigHooks = {}
+    F.Installed = false
+    return true
+end
+
+F.SetEnabled = function(on)
+    if on then F.Install() else F.Uninstall() end
+end
+
+F.SetFrameMode     = function(m)   F.Config.FrameMode    = m or "off" end
+F.SetAvatarMode    = function(m)   F.Config.AvatarMode   = m or "off" end
+F.SetFrameIndex    = function(i)   F.Config.FrameIndex   = tonumber(i) or 1 end
+F.SetAvatarIndex   = function(i)   F.Config.AvatarIndex  = tonumber(i) or 1 end
+F.SetFrameRotate   = function(s)   F.Config.FrameRotateSec  = tonumber(s) or 5 end
+F.SetAvatarRotate  = function(s)   F.Config.AvatarRotateSec = tonumber(s) or 5 end
+F.ForceNextFrame   = function()    F.Config.CurrentFrameID  = F.PickFrame()  end
+F.ForceNextAvatar  = function()    F.Config.CurrentAvatarID = F.PickAvatar() end
+
+_G.FAV                 = F
+_G.FrameAvatarFake     = F
+_G.FAV_Install         = F.Install
+_G.FAV_Uninstall       = F.Uninstall
+_G.FAV_SetEnabled      = F.SetEnabled
+_G.FAV_SetFrameMode    = F.SetFrameMode
+_G.FAV_SetAvatarMode   = F.SetAvatarMode
+_G.FAV_SetFrameIndex   = F.SetFrameIndex
+_G.FAV_SetAvatarIndex  = F.SetAvatarIndex
+_G.FAV_SetFrameRotate  = F.SetFrameRotate
+_G.FAV_SetAvatarRotate = F.SetAvatarRotate
+_G.FAV_ForceNextFrame  = F.ForceNextFrame
+_G.FAV_ForceNextAvatar = F.ForceNextAvatar
+end
+
+pcall(_G.FrameAvatarFake.Install)
+--══════════════════════════════════════════════════════════════════════
+-- ══════════════════════════════════════════════════════════════════════
+
+
+if _G.__SOCIAL_LOBBY_EMOTES_LOCAL_LOADED then
+    return
+end
+_G.__SOCIAL_LOBBY_EMOTES_LOCAL_LOADED = true
+
+QuickExpressionUtils_Extra = require("GameLua.Mod.BaseMod.Client.Emote.QuickExpressionUtils")
+Expression_Util_Extra = require("client.slua.umg.Souvenirs.Expression_Util")
+BackpackUtils_Extra = import("BackpackUtils")
+
+_G.__EXTRA_EMOTE_IDS = {
+  12219309,
+    12220470,
+    12220401,
+    12220413,
+    12220228,
+    12201301,
+    12219207,
+    12210001,
+    12210801,
+    12212601,
+    12205601,
+    12219208,
+    2200901,
+    12220475,
+    12220446,
+    12220412,
+    12219819,
+    12220288,
+    12216101,
+    12209001,
+    12219022,
+    12200701,
+    12206001,
+    12206801,
+    2203601,
+    12220543,
+    12220441,
+    12220407,
+    12219814,
+    12212201,
+    12219561,
+    12208801,
+    12219242,
+    12205401,
+    12205201,
+    12209801,
+    12220028,
+    12204601,
+    2200401,
+    12200801,
+    12204001,
+
+    12220082,
+    12220126,
+    12220049,
+    12219501,
+    12219286,
+    12219053,
+    12215502,
+  12220950,
+  12220951,
+  12220952,
+  12220953,
+  12220954,
+  12220965,
+}
+
+function BuildEmoteItem_Extra(nEmoteID)
+  local uItemCfg = CDataTable.GetTableData("Item", nEmoteID)
+  return {
+    DefineID = {TypeSpecificID = nEmoteID},
+    Name = uItemCfg and uItemCfg.ItemName or tostring(nEmoteID)
+  }
+end
+
+function BuildLobbyEmoteItem_Extra(nEmoteID)
+  return {itemId = nEmoteID}
+end
+
+function IsEmoteAssetOnDevice_Extra(nEmoteID)
+  local itemDefineID = FItemDefineID(22, nEmoteID)
+  return BackpackUtils_Extra.IsBattleItemHandleExist(itemDefineID, true, false, false)
+end
+
+function CompactEmoteList_Extra(showList)
+  local compact = {}
+  if showList then
+    for _, data in pairs(showList) do
+      if data and data.DefineID and data.DefineID.TypeSpecificID then
+        table.insert(compact, data)
+      end
+    end
+  end
+  return compact
+end
+
+function InjectExtraEmotes_Extra(showList)
+  local result = CompactEmoteList_Extra(showList)
+  local seen = {}
+  for _, data in ipairs(result) do
+    seen[data.DefineID.TypeSpecificID] = true
+  end
+  for _, nEmoteID in ipairs(_G.__EXTRA_EMOTE_IDS or {}) do
+    if nEmoteID and nEmoteID > 0 and not seen[nEmoteID] then
+      table.insert(result, BuildEmoteItem_Extra(nEmoteID))
+      seen[nEmoteID] = true
+    end
+  end
+  return result
+end
+
+function GetFullEmoteList_Extra()
+  return InjectExtraEmotes_Extra(QuickExpressionUtils_Extra.GetShowExpressionList())
+end
+
+function ForceDrawExpressionMenu_Extra(subPanel)
+  if not subPanel or not subPanel.GetQuickExpressionDecalItemByIndex then
+    return false
+  end
+  local emoteList = GetFullEmoteList_Extra()
+  if not emoteList then
+    return false
+  end
+  local showCount = 0
+  for _, data in ipairs(emoteList) do
+    local nEmoteID = data.DefineID and data.DefineID.TypeSpecificID
+    if nEmoteID and nEmoteID > 0 then
+      showCount = showCount + 1
+      local item = subPanel:GetQuickExpressionDecalItemByIndex(showCount)
+      if item then
+        if item.UIRoot.WidgetSwitcher_Effect then
+          item.UIRoot.WidgetSwitcher_Effect:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed)
+        end
+        if item.UIRoot.Image_Weapon then
+          item.UIRoot.Image_Weapon:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed)
+        end
+        item:Show()
+        item:RefreshData(nEmoteID, -1)
+      end
+    end
+  end
+  if subPanel.HideRestBlocks then
+    subPanel:HideRestBlocks(showCount)
+  end
+  if subPanel.UIRoot then
+    subPanel.UIRoot.WrapBox_List:SetWidgetVisibility(UEnums.ESlateVisibility.Visible)
+    subPanel.UIRoot.VerticalBox_Empty:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed)
+  end
+  return true
+end
+
+function GetInGameSubPanel_Extra()
+  if not UIManager or not UIManager.UI_Config_InGame then
+    return nil
+  end
+  return UIManager.GetUI(UIManager.UI_Config_InGame.QuickExpressionDecalSubPanel)
+end
+
+function InstallSubPanelHook_Extra(subPanel)
+  if not subPanel or subPanel.__EXTRA_FORCE_DRAW_HOOKED then
+    return
+  end
+  subPanel.__EXTRA_FORCE_DRAW_HOOKED = true
+  local origRefreshExpression = subPanel.RefreshExpression
+  subPanel.RefreshExpression = function(self)
+    if ForceDrawExpressionMenu_Extra(self) then
+      return
+    end
+    if origRefreshExpression then
+      origRefreshExpression(self)
+    end
+  end
+end
+
+function TryRefreshInGameMenu_Extra()
+  local subPanel = GetInGameSubPanel_Extra()
+  if not subPanel then
+    return false
+  end
+  InstallSubPanelHook_Extra(subPanel)
+  ForceDrawExpressionMenu_Extra(subPanel)
+  return true
+end
+
+if not _G.__EXTRA_EMOTE_HOOKED_MATCH then
+  _G.__EXTRA_EMOTE_HOOKED_MATCH = true
+  _G.__EXTRA_EMOTE_ORIG_GET_LIST = QuickExpressionUtils_Extra.GetShowExpressionList
+  function QuickExpressionUtils_Extra.GetShowExpressionList()
+    local showList, nWeaponShowEmoteID = _G.__EXTRA_EMOTE_ORIG_GET_LIST()
+    return InjectExtraEmotes_Extra(showList), nWeaponShowEmoteID
+  end
+end
+
+if not _G.__EXTRA_MENU_EVENT then
+  _G.__EXTRA_MENU_EVENT = true
+  if EventSystem and EventSystem.registEvent then
+    EventSystem:registEvent(EVENTTYPE_INGAME, EVENTID_INGAME_QUICK_EXPRESSION_DECAL_CLICK, function()
+      local subPanel = GetInGameSubPanel_Extra()
+      InstallSubPanelHook_Extra(subPanel)
+      ForceDrawExpressionMenu_Extra(subPanel)
+    end)
+  end
+end
+
+function InjectLobbyEmotes_Extra(motionList)
+  local result = {}
+  if motionList then
+    for i, item in ipairs(motionList) do
+      result[i] = item
+    end
+  end
+
+  local seen = {}
+  for _, item in ipairs(result) do
+    local id = item and item.itemId
+    if id and id > 0 then
+      seen[id] = true
+    end
+  end
+
+  local function PlaceLobbyEmote_Extra(nEmoteID)
+    for i, item in ipairs(result) do
+      if item.itemId == 0 then
+        result[i] = BuildLobbyEmoteItem_Extra(nEmoteID)
+        return true
+      end
+    end
+    table.insert(result, BuildLobbyEmoteItem_Extra(nEmoteID))
+    return true
+  end
+
+  for _, nEmoteID in ipairs(_G.__EXTRA_EMOTE_IDS or {}) do
+    if nEmoteID and nEmoteID > 0 and not seen[nEmoteID] then
+      PlaceLobbyEmote_Extra(nEmoteID)
+      seen[nEmoteID] = true
+    end
+  end
+
+  return result
+end
+
+function GetLobbyExpressionPanel_Extra()
+  if not UIManager or not UIManager.UI_Config then
+    return nil
+  end
+  local panel = UIManager.GetUI(UIManager.UI_Config.ExpressionPop_New_UIBP)
+  if panel then
+    return panel
+  end
+  return UIManager.GetUI(UIManager.UI_Config.TExpressionPop_New_UIBP)
+end
+
+function TryRefreshLobbyMenu_Extra()
+  local panel = GetLobbyExpressionPanel_Extra()
+  if not panel then
+    return false
+  end
+  if panel.UpdateActionUI then
+    panel:UpdateActionUI()
+    return true
+  end
+  if panel.expressList and panel.LoopScrollGrid_Action then
+    panel.expressList = Expression_Util_Extra.GetMotionDataList()
+    panel.LoopScrollGrid_Action:SetData(panel.expressList)
+    return true
+  end
+  return false
+end
+
+if not _G.__EXTRA_EMOTE_HOOKED_LOBBY then
+  _G.__EXTRA_EMOTE_HOOKED_LOBBY = true
+  _G.__EXTRA_EMOTE_ORIG_GET_MOTION = Expression_Util_Extra.GetMotionDataList
+  function Expression_Util_Extra.GetMotionDataList()
+    return InjectLobbyEmotes_Extra(_G.__EXTRA_EMOTE_ORIG_GET_MOTION())
+  end
+end
+
+if not _G.__EXTRA_LOBBY_OPEN_HOOKED then
+  _G.__EXTRA_LOBBY_OPEN_HOOKED = true
+  _G.__EXTRA_LOBBY_ORIG_OPEN = Expression_Util_Extra.OpenExpressionPopUI
+  function Expression_Util_Extra.OpenExpressionPopUI(actionID)
+    _G.__EXTRA_LOBBY_ORIG_OPEN(actionID)
+    if slua and slua.Timer and slua.Timer.Add then
+      slua.Timer.Add(0.15, function()
+        TryRefreshLobbyMenu_Extra()
+      end)
+    else
+      TryRefreshLobbyMenu_Extra()
+    end
+  end
+end
+
+TryRefreshInGameMenu_Extra()
+TryRefreshLobbyMenu_Extra()
+
+pcall(function()
+  local __t = require("common.time_ticker")
+  local __n = 0
+  local function __retryLobbyEmote()
+    __n = __n + 1
+    if __n > 8 then return end
+    pcall(TryRefreshLobbyMenu_Extra)
+    pcall(function() __t.AddTimerOnce(2.0, __retryLobbyEmote) end)
+  end
+  __t.AddTimerOnce(2.0, __retryLobbyEmote)
+end)
+
+-----===============SOCIAL LOBBY UNLOCK------
+pcall(function()
+    local Logic_SocialLobbyModule = ModuleManager and ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyModule)
+    if not Logic_SocialLobbyModule then return end
+
+    local function isSelfUid(uid)
+        if not uid or not DataMgr or not DataMgr.roleData then return false end
+        return tonumber(uid) == tonumber(DataMgr.roleData.uid)
+    end
+
+    local SLOT_AVATAR    = 1
+    local SLOT_VEHICLE   = 2
+    local SLOT_WEAPON    = 3
+    local SLOT_PET       = 4
+    local SLOT_BGWALL    = 100
+
+    local WEAPON_SLOTS_MAX   = 8
+    local VEHICLE_SLOTS_MAX  = 6
+    local AVATAR_SLOTS_MAX   = 6
+    local PET_SLOTS_MAX      = 4
+    local ALL_SLOT_TYPES = { SLOT_AVATAR, SLOT_VEHICLE, SLOT_WEAPON, SLOT_PET }
+    local MAX_SLOT_INDEX = 8
+
+    -- Fake instids use a very high base so they can never collide with server instids
+    local FAKE_INSTID_BASE = 1125899906842624 -- 2^50, safely inside Lua double's 2^53 int range
+
+    local WEAPON_SLOTS = {
+        [1] = 1101101007,
+        [2] = 1101004246,
+        [3] = 1101004218,
+        [4] = 1101004226,
+        [5] = 1101003227,
+        [6] = 1101005098,
+        [7] = 1101006085,
+        [8] = 1101008146,
     }
 
-    -- TỐI ƯU CỰC ĐỘ: Cache dữ liệu trên RAM để game không phải tạo bảng mới mỗi lần bấm nút
-    local CachedInGameEmotes = nil
-    local LastBaseCount = -1
-    local LastEmoteSwitchState = nil
+    local VEHICLE_SLOTS = {
+        [1] = 1908130,
+        [2] = 1915032,
+        [3] = 1915033,
+        [4] = 0,
+        [5] = 0,
+        [6] = 0,
+    }
 
-    -- Hàm trộn Emote 1 lần duy nhất
-    local function GetOptimizedEmoteList(baseList)
-        local baseCount = baseList and #baseList or 0
-        local isEmoteModEnabled = _G.LexusConfig.ModEmote == true
+    local AVATAR_SLOTS = {
+        [1] = 1407366,
+        [2] = 1407895,
+        [3] = 1406971,
+        [4] = 0,
+        [5] = 0,
+        [6] = 0,
+    }
 
-        -- Nếu đã trộn rồi, số lượng Emote gốc không đổi, VÀ trạng thái nút Bật/Tắt không đổi -> Lấy luôn từ Cache ra xài
-        if CachedInGameEmotes and LastBaseCount == baseCount and LastEmoteSwitchState == isEmoteModEnabled then
-            return CachedInGameEmotes
+    local PET_SLOTS = {
+        [1] = 50038,
+        [2] = 0,
+        [3] = 0,
+        [4] = 0,
+    }
+
+    local function FakeInstId(nSlotType, nSlotIndex, nItemId)
+        return FAKE_INSTID_BASE + nSlotType * 10000000 + nSlotIndex * 100000 + (nItemId % 100000)
+    end
+
+    -- ============================================================
+    -- PURE WRITE — no recursion, no network
+    -- ============================================================
+    local function WriteAllSlotsTo(tSocialData)
+        if not tSocialData then return end
+        local nCurTime = os.time and os.time() or 9999999999
+
+        if not tSocialData.mixed_hall_slot_unlock_info then
+            tSocialData.mixed_hall_slot_unlock_info = {}
+        end
+        for _, st in ipairs(ALL_SLOT_TYPES) do
+            if not tSocialData.mixed_hall_slot_unlock_info[st] then
+                tSocialData.mixed_hall_slot_unlock_info[st] = {}
+            end
+        end
+        for i = 1, WEAPON_SLOTS_MAX do tSocialData.mixed_hall_slot_unlock_info[SLOT_WEAPON][i] = nCurTime end
+        for i = 1, VEHICLE_SLOTS_MAX do tSocialData.mixed_hall_slot_unlock_info[SLOT_VEHICLE][i] = nCurTime end
+        for i = 1, AVATAR_SLOTS_MAX do tSocialData.mixed_hall_slot_unlock_info[SLOT_AVATAR][i] = nCurTime end
+        for i = 1, PET_SLOTS_MAX do tSocialData.mixed_hall_slot_unlock_info[SLOT_PET][i] = nCurTime end
+
+        if not tSocialData.mixed_data then tSocialData.mixed_data = {} end
+        for _, st in ipairs(ALL_SLOT_TYPES) do
+            if not tSocialData.mixed_data[st] then tSocialData.mixed_data[st] = {} end
         end
 
-        local compact = {}
-        local seen = {}
-        
-        -- 1. Thêm Emote mặc định của người chơi
-        if baseList then
-            for _, data in pairs(baseList) do
-                if data and data.DefineID and data.DefineID.TypeSpecificID then
-                    table.insert(compact, data)
-                    seen[data.DefineID.TypeSpecificID] = true
-                end
+        for i = 1, WEAPON_SLOTS_MAX do
+            local id = WEAPON_SLOTS[i]
+            if id and id > 0 then
+                tSocialData.mixed_data[SLOT_WEAPON][i] = {
+                    resid = id,
+                    instid = FakeInstId(SLOT_WEAPON, i, id),
+                    weapon_id = 0
+                }
             end
         end
 
-        -- 2. CHỈ Thêm Emote VIP NẾU ĐANG BẬT CÔNG TẮC
-        if isEmoteModEnabled then
-            for _, SAMEERteID in ipairs(EXTRA_EMOTES) do
-                if not seen[SAMEERteID] then
-                    table.insert(compact, {
-                        DefineID = {TypeSpecificID = SAMEERteID},
-                        Name = tostring(SAMEERteID)
-                    })
-                    seen[SAMEERteID] = true
-                end
+        for i = 1, VEHICLE_SLOTS_MAX do
+            local id = VEHICLE_SLOTS[i]
+            if id and id > 0 then
+                tSocialData.mixed_data[SLOT_VEHICLE][i] = {
+                    resid = id,
+                    instid = FakeInstId(SLOT_VEHICLE, i, id)
+                }
             end
         end
 
-        CachedInGameEmotes = compact
-        LastBaseCount = baseCount
-        LastEmoteSwitchState = isEmoteModEnabled
-        return CachedInGameEmotes
-    end
-
-    -- Hook vào hàm Load danh sách của In-game
-    if QuickExpressionUtils and not _G.__EMOTE_INGAME_HOOKED then
-        _G.__EMOTE_INGAME_HOOKED = true
-        _G.__EMOTE_ORIG_GET_LIST = QuickExpressionUtils.GetShowExpressionList
-        
-        QuickExpressionUtils.GetShowExpressionList = function()
-            local baseList, nWeaponShowEmoteID = _G.__EMOTE_ORIG_GET_LIST()
-            return GetOptimizedEmoteList(baseList), nWeaponShowEmoteID
-        end
-    end
-
-    -- Hook vào sự kiện bấm nút Emote trong game để ép UI vẽ ra
-    if not _G.__EMOTE_MENU_EVENT_HOOKED and EventSystem and EventSystem.registEvent then
-        _G.__EMOTE_MENU_EVENT_HOOKED = true
-        EventSystem:registEvent(EVENTTYPE_INGAME, EVENTID_INGAME_QUICK_EXPRESSION_DECAL_CLICK, function()
-            pcall(function()
-                -- NẾU ĐANG TẮT MOD EMOTE -> Trả về giao diện mặc định của Game để khỏi lỗi UI
-                if not _G.LexusConfig.ModEmote then return end 
-
-                local UIManager = require("client.slua_ui_framework.manager")
-                if not UIManager or not UIManager.UI_Config_InGame then return end
-                local subPanel = UIManager.GetUI(UIManager.UI_Config_InGame.QuickExpressionDecalSubPanel)
-                
-                if subPanel and subPanel.GetQuickExpressionDecalItemByIndex and CachedInGameEmotes then
-                    local showCount = 0
-                    for _, data in ipairs(CachedInGameEmotes) do
-                        local SAMEERteID = data.DefineID and data.DefineID.TypeSpecificID
-                        if SAMEERteID and SAMEERteID > 0 then
-                            showCount = showCount + 1
-                            local item = subPanel:GetQuickExpressionDecalItemByIndex(showCount)
-                            if item then
-                                -- Tắt các hiệu ứng thừa làm nặng máy
-                                if item.UIRoot.WidgetSwitcher_Effect then item.UIRoot.WidgetSwitcher_Effect:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed) end
-                                if item.UIRoot.Image_Weapon then item.UIRoot.Image_Weapon:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed) end
-                                
-                                item:Show()
-                                item:RefreshData(SAMEERteID, -1)
-                            end
+        for i = 1, AVATAR_SLOTS_MAX do
+            local id = AVATAR_SLOTS[i]
+            if id and id > 0 then
+                local existing = tSocialData.mixed_data[SLOT_AVATAR][i] or {
+                    gender = 1, pose_type = 0, item_info = {}
+                }
+                if not existing.item_info then existing.item_info = {} end
+                local nAvatarSlotType = 3
+                pcall(function()
+                    local cfg = CDataTable.GetTableData("Item", id)
+                    if cfg then
+                        local tools = require("client.slua.logic.lobby.Left.SocialLobby.Logic_AvatarWardrobeDataTools")
+                        if tools and tools.GetAvatarSlotType then
+                            nAvatarSlotType = tools.GetAvatarSlotType(cfg.ItemSubType) or 3
                         end
                     end
-                    if subPanel.HideRestBlocks then subPanel:HideRestBlocks(showCount) end
-                    if subPanel.UIRoot then
-                        subPanel.UIRoot.WrapBox_List:SetWidgetVisibility(UEnums.ESlateVisibility.Visible)
-                        subPanel.UIRoot.VerticalBox_Empty:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed)
+                end)
+                existing.item_info[nAvatarSlotType] = {
+                    resid = id,
+                    instid = FakeInstId(SLOT_AVATAR, i, id),
+                    origin_resid = 0
+                }
+                existing.bIsEditData = true
+                tSocialData.mixed_data[SLOT_AVATAR][i] = existing
+            end
+        end
+
+        for i = 1, PET_SLOTS_MAX do
+            local id = PET_SLOTS[i]
+            if id and id > 0 then
+                tSocialData.mixed_data[SLOT_PET][i] = {
+                    pet_id = id,
+                    pet_dress = {}
+                }
+            end
+        end
+    end
+
+    -- Keep a private original reference so ForceUnlockAllSlots doesn't recurse through our hook
+    local orig_GetSocialData = Logic_SocialLobbyModule.GetSocialData
+
+    function ForceUnlockAllSlots()
+        local uid = DataMgr and DataMgr.roleData and DataMgr.roleData.uid
+        if not uid then return end
+        uid = tonumber(uid)
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, uid)
+        if not tSocialData then return end
+        WriteAllSlotsTo(tSocialData)
+    end
+
+    local function FireSlotUpdateEvents(slotType, slotIndex)
+        pcall(function()
+            if EventSystem and EVENTTYPE_LOBBY_SOCIAL then
+                if EVENTID_SOCIAL_LOBBY_SLOT_DATA_UPDATE then
+                    EventSystem.postEvent(EVENTTYPE_LOBBY_SOCIAL, EVENTID_SOCIAL_LOBBY_SLOT_DATA_UPDATE, slotType, slotIndex)
+                end
+                if EVENTID_GOT_SOCIAL_LOBBY_SHOW_DATA then
+                    EventSystem.postEvent(EVENTTYPE_LOBBY_SOCIAL, EVENTID_GOT_SOCIAL_LOBBY_SHOW_DATA)
+                end
+            end
+        end)
+    end
+
+    local function FireShowDataEvent()
+        pcall(function()
+            if EventSystem and EVENTTYPE_LOBBY_SOCIAL and EVENTID_GOT_SOCIAL_LOBBY_SHOW_DATA then
+                EventSystem.postEvent(EVENTTYPE_LOBBY_SOCIAL, EVENTID_GOT_SOCIAL_LOBBY_SHOW_DATA)
+            end
+        end)
+    end
+
+    local function FireAllSlotEvents()
+        for _, st in ipairs(ALL_SLOT_TYPES) do
+            for i = 1, MAX_SLOT_INDEX do
+                pcall(function()
+                    if EventSystem and EVENTTYPE_LOBBY_SOCIAL and EVENTID_SOCIAL_LOBBY_SLOT_DATA_UPDATE then
+                        EventSystem.postEvent(EVENTTYPE_LOBBY_SOCIAL, EVENTID_SOCIAL_LOBBY_SLOT_DATA_UPDATE, st, i)
+                    end
+                end)
+            end
+        end
+        FireShowDataEvent()
+    end
+
+    -- ============================================================
+    -- Individual equip functions (kept for UI select hooks)
+    -- ============================================================
+    function EquipWeaponToSlot(nWeaponItemId, nSlotIndex)
+        if not isSelfUid(DataMgr and DataMgr.roleData and DataMgr.roleData.uid) then return false end
+        nSlotIndex = tonumber(nSlotIndex) or 1
+        nWeaponItemId = tonumber(nWeaponItemId) or 0
+        if nSlotIndex < 1 or nSlotIndex > WEAPON_SLOTS_MAX then return false end
+        if nWeaponItemId <= 0 then return false end
+
+        ForceUnlockAllSlots()
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, tonumber(DataMgr.roleData.uid))
+        if not tSocialData then return false end
+        if not tSocialData.mixed_data then tSocialData.mixed_data = {} end
+        if not tSocialData.mixed_data[SLOT_WEAPON] then tSocialData.mixed_data[SLOT_WEAPON] = {} end
+
+        tSocialData.mixed_data[SLOT_WEAPON][nSlotIndex] = {
+            resid = nWeaponItemId,
+            instid = FakeInstId(SLOT_WEAPON, nSlotIndex, nWeaponItemId),
+            weapon_id = 0
+        }
+        WEAPON_SLOTS[nSlotIndex] = nWeaponItemId
+        FireSlotUpdateEvents(SLOT_WEAPON, nSlotIndex)
+        return true
+    end
+
+    function EquipVehicleToSlot(nVehicleItemId, nSlotIndex)
+        nSlotIndex = tonumber(nSlotIndex) or 1
+        nVehicleItemId = tonumber(nVehicleItemId) or 0
+        if nSlotIndex < 1 or nSlotIndex > VEHICLE_SLOTS_MAX then return false end
+        if nVehicleItemId <= 0 then return false end
+
+        ForceUnlockAllSlots()
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, tonumber(DataMgr.roleData.uid))
+        if not tSocialData then return false end
+        if not tSocialData.mixed_data then tSocialData.mixed_data = {} end
+        if not tSocialData.mixed_data[SLOT_VEHICLE] then tSocialData.mixed_data[SLOT_VEHICLE] = {} end
+
+        tSocialData.mixed_data[SLOT_VEHICLE][nSlotIndex] = {
+            resid = nVehicleItemId,
+            instid = FakeInstId(SLOT_VEHICLE, nSlotIndex, nVehicleItemId)
+        }
+        VEHICLE_SLOTS[nSlotIndex] = nVehicleItemId
+        FireSlotUpdateEvents(SLOT_VEHICLE, nSlotIndex)
+        return true
+    end
+
+    function EquipAvatarToSlot(nItemId, nSlotIndex)
+        nSlotIndex = tonumber(nSlotIndex) or 1
+        nItemId = tonumber(nItemId) or 0
+        if nSlotIndex < 1 or nSlotIndex > AVATAR_SLOTS_MAX then return false end
+        if nItemId <= 0 then return false end
+
+        ForceUnlockAllSlots()
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, tonumber(DataMgr.roleData.uid))
+        if not tSocialData then return false end
+        if not tSocialData.mixed_data then tSocialData.mixed_data = {} end
+        if not tSocialData.mixed_data[SLOT_AVATAR] then tSocialData.mixed_data[SLOT_AVATAR] = {} end
+
+        local nAvatarSlotType = 3
+        pcall(function()
+            local uItemCfg = CDataTable.GetTableData("Item", nItemId)
+            if uItemCfg then
+                local tools = require("client.slua.logic.lobby.Left.SocialLobby.Logic_AvatarWardrobeDataTools")
+                if tools and tools.GetAvatarSlotType then
+                    nAvatarSlotType = tools.GetAvatarSlotType(uItemCfg.ItemSubType) or 3
+                end
+            end
+        end)
+
+        local existing = tSocialData.mixed_data[SLOT_AVATAR][nSlotIndex] or {
+            gender = 1, pose_type = 0, item_info = {}
+        }
+        if not existing.item_info then existing.item_info = {} end
+        existing.item_info[nAvatarSlotType] = {
+            resid = nItemId,
+            instid = FakeInstId(SLOT_AVATAR, nSlotIndex, nItemId),
+            origin_resid = 0
+        }
+        existing.bIsEditData = true
+        tSocialData.mixed_data[SLOT_AVATAR][nSlotIndex] = existing
+        AVATAR_SLOTS[nSlotIndex] = nItemId
+        FireSlotUpdateEvents(SLOT_AVATAR, nSlotIndex)
+        return true
+    end
+
+    function EquipPetToSlot(nPetId, nSlotIndex)
+        nSlotIndex = tonumber(nSlotIndex) or 1
+        nPetId = tonumber(nPetId) or 0
+        if nSlotIndex < 1 or nSlotIndex > PET_SLOTS_MAX then return false end
+        if nPetId <= 0 then return false end
+
+        ForceUnlockAllSlots()
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, tonumber(DataMgr.roleData.uid))
+        if not tSocialData then return false end
+        if not tSocialData.mixed_data then tSocialData.mixed_data = {} end
+        if not tSocialData.mixed_data[SLOT_PET] then tSocialData.mixed_data[SLOT_PET] = {} end
+
+        tSocialData.mixed_data[SLOT_PET][nSlotIndex] = {
+            pet_id = nPetId,
+            pet_dress = {}
+        }
+        PET_SLOTS[nSlotIndex] = nPetId
+        FireSlotUpdateEvents(SLOT_PET, nSlotIndex)
+        return true
+    end
+
+    function UnequipSlot(nSlotType, nSlotIndex)
+        nSlotType = tonumber(nSlotType) or 1
+        nSlotIndex = tonumber(nSlotIndex) or 1
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, tonumber(DataMgr.roleData.uid))
+        if not tSocialData or not tSocialData.mixed_data or not tSocialData.mixed_data[nSlotType] then return false end
+        tSocialData.mixed_data[nSlotType][nSlotIndex] = nil
+        FireSlotUpdateEvents(nSlotType, nSlotIndex)
+        return true
+    end
+
+    function SwapSocialLobbyVehicleSlots(nSlotA, nSlotB)
+        nSlotA = tonumber(nSlotA); nSlotB = tonumber(nSlotB)
+        if not nSlotA or not nSlotB
+            or nSlotA < 1 or nSlotA > VEHICLE_SLOTS_MAX
+            or nSlotB < 1 or nSlotB > VEHICLE_SLOTS_MAX
+            or nSlotA ~= math.floor(nSlotA) or nSlotB ~= math.floor(nSlotB) then
+            return false, "invalid vehicle slot index"
+        end
+        if nSlotA == nSlotB then return true end
+        local idA, idB = VEHICLE_SLOTS[nSlotA] or 0, VEHICLE_SLOTS[nSlotB] or 0
+        VEHICLE_SLOTS[nSlotA], VEHICLE_SLOTS[nSlotB] = idB, idA
+        local okA = idB <= 0 and UnequipSlot(SLOT_VEHICLE, nSlotA) or EquipVehicleToSlot(idB, nSlotA)
+        local okB = idA <= 0 and UnequipSlot(SLOT_VEHICLE, nSlotB) or EquipVehicleToSlot(idA, nSlotB)
+        if not okA or not okB then return false, "slot values swapped in memory, but local data refresh failed" end
+        return true
+    end
+
+    function SetSocialLobbyVehicleSlotId(nSlotIndex, nVehicleItemId)
+        nSlotIndex = tonumber(nSlotIndex); nVehicleItemId = tonumber(nVehicleItemId)
+        if not nSlotIndex or nSlotIndex < 1 or nSlotIndex > VEHICLE_SLOTS_MAX or nSlotIndex ~= math.floor(nSlotIndex) then
+            return false, "invalid vehicle slot index"
+        end
+        if not nVehicleItemId or nVehicleItemId <= 0 or nVehicleItemId ~= math.floor(nVehicleItemId) then
+            return false, "invalid vehicle item ID"
+        end
+        VEHICLE_SLOTS[nSlotIndex] = nVehicleItemId
+        return EquipVehicleToSlot(nVehicleItemId, nSlotIndex)
+    end
+
+    _G.SwapSocialLobbyVehicleSlots = SwapSocialLobbyVehicleSlots
+    _G.SetSocialLobbyVehicleSlotId = SetSocialLobbyVehicleSlotId
+
+    function EquipAllFromLists()
+        local uid = DataMgr and DataMgr.roleData and tonumber(DataMgr.roleData.uid)
+        if not uid then return 0 end
+        local tSocialData = orig_GetSocialData(Logic_SocialLobbyModule, uid)
+        if not tSocialData then return 0 end
+        WriteAllSlotsTo(tSocialData)
+        return 1
+    end
+
+    -- ============================================================
+    -- GetSocialData hook — the critical fix.
+    -- Every read for self-user ensures our fake data is present.
+    -- No recursion: uses WriteAllSlotsTo which doesn't call GetSocialData.
+    -- ============================================================
+    Logic_SocialLobbyModule.GetSocialData = function(self, uid)
+        local data = orig_GetSocialData(self, uid)
+        if data and isSelfUid(uid) then
+            pcall(function() WriteAllSlotsTo(data) end)
+            pcall(FireShowDataEvent)
+        end
+        return data
+    end
+
+    -- ============================================================
+    -- Lock/unlock getters
+    -- ============================================================
+    local orig_GetSlotTypeMaxCount = Logic_SocialLobbyModule.GetSlotTypeMaxCount
+    Logic_SocialLobbyModule.GetSlotTypeMaxCount = function(self, nUId, nSlotType, bIsGetShowCount)
+        if isSelfUid(nUId) then
+            if nSlotType == SLOT_WEAPON then return WEAPON_SLOTS_MAX end
+            if nSlotType == SLOT_VEHICLE then return VEHICLE_SLOTS_MAX end
+            if nSlotType == SLOT_AVATAR then return AVATAR_SLOTS_MAX end
+            if nSlotType == SLOT_PET then return PET_SLOTS_MAX end
+        end
+        return orig_GetSlotTypeMaxCount(self, nUId, nSlotType, bIsGetShowCount)
+    end
+
+    local orig_GetSlotIsUnlock = Logic_SocialLobbyModule.GetSlotIsUnlockBySlotTypeAndIndex
+    Logic_SocialLobbyModule.GetSlotIsUnlockBySlotTypeAndIndex = function(self, nUId, nSlotType, nSlotIndex)
+        if nSlotType ~= SLOT_BGWALL and isSelfUid(nUId) then return true end
+        return orig_GetSlotIsUnlock(self, nUId, nSlotType, nSlotIndex)
+    end
+
+    local orig_GetSlotIsUnlockedByLevel = Logic_SocialLobbyModule.GetSlotIsUnlockedByCollectHallLevel
+    Logic_SocialLobbyModule.GetSlotIsUnlockedByCollectHallLevel = function(self, nUId, nSlotType, nSlotIndex)
+        if nSlotType ~= SLOT_BGWALL and isSelfUid(nUId) then return true end
+        return orig_GetSlotIsUnlockedByLevel(self, nUId, nSlotType, nSlotIndex)
+    end
+
+    local orig_GetUCUnlockMax = Logic_SocialLobbyModule.GetSlotTypeUCUnlockMaxCount
+    Logic_SocialLobbyModule.GetSlotTypeUCUnlockMaxCount = function(self, nSlotType)
+        if nSlotType == SLOT_WEAPON then return WEAPON_SLOTS_MAX end
+        if nSlotType == SLOT_VEHICLE then return VEHICLE_SLOTS_MAX end
+        if nSlotType == SLOT_AVATAR then return AVATAR_SLOTS_MAX end
+        if nSlotType == SLOT_PET then return PET_SLOTS_MAX end
+        return orig_GetUCUnlockMax(self, nSlotType)
+    end
+
+    local orig_GetAllUnlockData = Logic_SocialLobbyModule.GetSlotTypeAllUnlockData
+    Logic_SocialLobbyModule.GetSlotTypeAllUnlockData = function(self, nUId, nSlotType)
+        if nSlotType ~= SLOT_BGWALL and isSelfUid(nUId) then
+            ForceUnlockAllSlots()
+            local tSocialData = orig_GetSocialData(self, nUId)
+            return tSocialData and tSocialData.mixed_hall_slot_unlock_info
+                and tSocialData.mixed_hall_slot_unlock_info[nSlotType] or {}
+        end
+        return orig_GetAllUnlockData(self, nUId, nSlotType)
+    end
+
+    local orig_CheckUCUnlock = Logic_SocialLobbyModule.CheckSlotTypeIsUCUnlock
+    Logic_SocialLobbyModule.CheckSlotTypeIsUCUnlock = function(self, nSlotType, nSlotIndex)
+        if nSlotType == SLOT_WEAPON or nSlotType == SLOT_VEHICLE
+            or nSlotType == SLOT_AVATAR or nSlotType == SLOT_PET then
+            return false
+        end
+        return orig_CheckUCUnlock(self, nSlotType, nSlotIndex)
+    end
+
+    local orig_GetUnlockCountByLevel = Logic_SocialLobbyModule.GetSlotUnlockCountByCollectHallLevel
+    Logic_SocialLobbyModule.GetSlotUnlockCountByCollectHallLevel = function(self, nUId, nSlotType)
+        if isSelfUid(nUId) then
+            if nSlotType == SLOT_WEAPON then return WEAPON_SLOTS_MAX end
+            if nSlotType == SLOT_VEHICLE then return VEHICLE_SLOTS_MAX end
+            if nSlotType == SLOT_AVATAR then return AVATAR_SLOTS_MAX end
+            if nSlotType == SLOT_PET then return PET_SLOTS_MAX end
+        end
+        return orig_GetUnlockCountByLevel(self, nUId, nSlotType)
+    end
+
+    local orig_GetWeaponSlotShow = Logic_SocialLobbyModule.GetWeaponSlotIsShowBySlotIndex
+    Logic_SocialLobbyModule.GetWeaponSlotIsShowBySlotIndex = function(self, nSlotIndex)
+        if isSelfUid(self._sCurUId) then return true end
+        return orig_GetWeaponSlotShow(self, nSlotIndex)
+    end
+
+    Logic_SocialLobbyModule._tWeaponSlotIndex = { [1] = {}, [2] = {} }
+    for page = 1, 2 do
+        for i = 1, WEAPON_SLOTS_MAX do
+            Logic_SocialLobbyModule._tWeaponSlotIndex[page][i] = true
+        end
+    end
+
+    -- ============================================================
+    -- Slot 3D UI hooks
+    -- ============================================================
+    pcall(function()
+        local SlotBase = require("client.slua.umg.lobby.Left.3DUIOverride.SocialLobby_Slot3DUI_UserInterfaceBase")
+        if SlotBase and SlotBase.RefreshUIStateShow and not SlotBase._all_slots_orig then
+            SlotBase._all_slots_orig = SlotBase.RefreshUIStateShow
+            SlotBase.RefreshUIStateShow = function(self)
+                if self._nSlotType ~= SLOT_BGWALL and self._bIsSelf then
+                    if self.CanvasPanel_Lock then
+                        self:SetWidgetVisible(self.CanvasPanel_Lock, false)
+                    end
+                    local EditMgr = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyEditMgrModule)
+                    if EditMgr then
+                        local bIsEditing = EditMgr:GetIsEditing()
+                        if bIsEditing and self.CanvasPanel_Empty then
+                            self:SetWidgetVisible(self.CanvasPanel_Empty, true, false)
+                        end
+                    end
+                    self:_RequestRedraw()
+                    return
+                end
+                return SlotBase._all_slots_orig(self)
+            end
+        end
+    end)
+
+    pcall(function()
+        local SlotBase = require("client.slua.umg.lobby.Left.3DUIOverride.SocialLobby_Slot3DUI_UserInterfaceBase")
+        if SlotBase and SlotBase.OnSlotButtonClick and not SlotBase._all_slots_click_orig then
+            SlotBase._all_slots_click_orig = SlotBase.OnSlotButtonClick
+            SlotBase.OnSlotButtonClick = function(self)
+                if self._nSlotType ~= SLOT_BGWALL and self._bIsSelf then
+                    local EditMgr = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyEditMgrModule)
+                    if EditMgr then
+                        EditMgr:EnterEditState(self._nShowUId, self._nSlotType, self._nSlotIndex)
+                        return
                     end
                 end
+                return SlotBase._all_slots_click_orig(self)
+            end
+        end
+    end)
+
+    -- ============================================================
+    -- FAKE SAVE DISPLAY PATCH
+    -- ============================================================
+    local function ReapplyAndRefresh()
+        pcall(ForceUnlockAllSlots)
+        pcall(EquipAllFromLists)
+        pcall(FireShowDataEvent)
+    end
+
+    local function ForceExitEditMode(EditMgr)
+        if not EditMgr then return end
+        local exitNames = {
+            "ExitEditState", "LeaveEditState", "ExitEdit",
+            "CancelEdit", "CloseEditState", "CloseEdit",
+            "OnExitEditState", "QuitEdit", "FinishEdit", "EndEdit"
+        }
+        for _, name in ipairs(exitNames) do
+            pcall(function()
+                if type(EditMgr[name]) == "function" then EditMgr[name](EditMgr) end
             end)
+        end
+    end
+
+    local function ExtractItemFromArgs(...)
+        local itemId, slotIdx, slotType
+        for _, a in ipairs({ ... }) do
+            if type(a) == "number" then
+                if not slotType and (a == 1 or a == 2 or a == 3 or a == 4) then
+                    slotType = a
+                elseif not itemId then
+                    itemId = a
+                elseif not slotIdx then
+                    slotIdx = a
+                end
+            elseif type(a) == "table" then
+                slotType = slotType or a.slot_type or a.slotType or a.nSlotType or a.type
+                itemId   = itemId   or a.resid or a.item_id or a.itemId or a.id or a.pet_id or a.nItemId
+                slotIdx  = slotIdx  or a.slot_index or a.slotIndex or a.slot or a.index or a.nSlotIndex
+            end
+        end
+        return itemId, slotIdx, slotType
+    end
+
+    local function EquipBySlotType(slotType, itemId, slotIdx)
+        slotIdx = tonumber(slotIdx) or 1
+        if slotType == SLOT_VEHICLE then return EquipVehicleToSlot(itemId, slotIdx) end
+        if slotType == SLOT_WEAPON  then return EquipWeaponToSlot(itemId, slotIdx) end
+        if slotType == SLOT_AVATAR  then return EquipAvatarToSlot(itemId, slotIdx) end
+        if slotType == SLOT_PET     then return EquipPetToSlot(itemId, slotIdx) end
+        return false
+    end
+
+    local function SlotTableFor(slotType)
+        if slotType == SLOT_VEHICLE then return VEHICLE_SLOTS end
+        if slotType == SLOT_WEAPON  then return WEAPON_SLOTS end
+        if slotType == SLOT_AVATAR  then return AVATAR_SLOTS end
+        if slotType == SLOT_PET     then return PET_SLOTS end
+        return nil
+    end
+
+    pcall(function()
+        local EditMgr = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyEditMgrModule)
+        if not EditMgr then return end
+        local blockKws = {
+            "ReqSave", "ReqConfirm", "ReqApply", "ReqSubmit", "ReqSet", "ReqUpdate",
+            "ReqCommit", "ReqSend", "ReqModify",
+            "SaveEdit", "SaveShow", "SaveDisplay", "SaveSlot", "SaveMixed",
+            "ConfirmEdit", "ConfirmShow", "ConfirmDisplay", "ConfirmSlot", "ConfirmMixed",
+            "ApplyEdit", "ApplyShow", "ApplyDisplay", "ApplySlot", "ApplyMixed",
+            "SubmitEdit", "SubmitShow", "SubmitDisplay", "SubmitSlot", "SubmitMixed",
+        }
+        for k, v in pairs(EditMgr) do
+            if type(v) == "function" and type(k) == "string" then
+                for _, kw in ipairs(blockKws) do
+                    if k:find(kw, 1, true) then
+                        EditMgr[k] = function(self, ...)
+                            ReapplyAndRefresh()
+                            ForceExitEditMode(EditMgr)
+                            ReapplyAndRefresh()
+                            return true
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        local EditMgr = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyEditMgrModule)
+        if not EditMgr then return end
+        local function classifyByKeyword(name)
+            local l = name:lower()
+            if l:find("vehicle") or l:find("car") then return SLOT_VEHICLE end
+            if l:find("weapon") or l:find("gun") then return SLOT_WEAPON end
+            if l:find("avatar") or l:find("outfit") or l:find("cloth") then return SLOT_AVATAR end
+            if l:find("pet") then return SLOT_PET end
+            return nil
+        end
+        for k, v in pairs(EditMgr) do
+            if type(v) == "function" and type(k) == "string" then
+                local hasVerb = k:find("Select", 1, true) or k:find("Choose", 1, true) or k:find("Pick", 1, true)
+                if hasVerb then
+                    local kwSlotType = classifyByKeyword(k)
+                    if not EditMgr["_fake_sel_" .. k] then
+                        EditMgr["_fake_sel_" .. k] = true
+                        EditMgr[k] = function(self, ...)
+                            local itemId, slotIdx, argSlotType = ExtractItemFromArgs(...)
+                            local finalSlotType = kwSlotType or argSlotType
+                            if itemId and itemId > 0 and finalSlotType then
+                                slotIdx = slotIdx or 1
+                                local tbl = SlotTableFor(finalSlotType)
+                                if tbl then tbl[slotIdx] = itemId end
+                                pcall(EquipBySlotType, finalSlotType, itemId, slotIdx)
+                            end
+                            local ok, res = pcall(v, self, ...)
+                            ReapplyAndRefresh()
+                            return ok and res or nil
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        local EditMgr = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.Logic_SocialLobbyEditMgrModule)
+        if not EditMgr then return end
+        local enterNames = { "EnterEditState", "EnterEdit", "BeginEdit", "StartEdit", "OpenEditState" }
+        for _, name in ipairs(enterNames) do
+            if type(EditMgr[name]) == "function" and not EditMgr["_fake_enter_" .. name] then
+                EditMgr["_fake_enter_" .. name] = true
+                local orig = EditMgr[name]
+                EditMgr[name] = function(self, ...)
+                    local res = orig(self, ...)
+                    ReapplyAndRefresh()
+                    return res
+                end
+            end
+        end
+    end)
+
+    -- Block network sends for slot/show data (Logic module)
+    pcall(function()
+        local blockKws = {
+            "ReqSetMixed", "ReqSaveMixed", "ReqSetShow", "ReqSaveShow",
+            "ReqSetSocialLobby", "ReqSetSlot", "ReqSaveSlot", "ReqSetDisplay",
+            "SendSlot", "SendMixed", "SendShow", "SendSocial", "SendDisplay",
+        }
+        for k, v in pairs(Logic_SocialLobbyModule) do
+            if type(v) == "function" and type(k) == "string" then
+                for _, kw in ipairs(blockKws) do
+                    if k:find(kw, 1, true) then
+                        Logic_SocialLobbyModule[k] = function(self, ...)
+                            ReapplyAndRefresh()
+                            return true
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end)
+
+    -- ============================================================
+    -- Network receive hooks — reapply after server pushes
+    -- ============================================================
+    pcall(function()
+        local recvKws = { "OnRecv", "OnSync", "OnPush", "OnUpdate", "OnSocialLobbyShow", "OnSocialLobbyData" }
+        for k, v in pairs(Logic_SocialLobbyModule) do
+            if type(v) == "function" and type(k) == "string" then
+                for _, p in ipairs(recvKws) do
+                    if k:find(p, 1, true) then
+                        if not Logic_SocialLobbyModule["_fake_recv_" .. k] then
+                            Logic_SocialLobbyModule["_fake_recv_" .. k] = true
+                            local orig = v
+                            Logic_SocialLobbyModule[k] = function(self, ...)
+                                local ok, res = pcall(orig, self, ...)
+                                pcall(ForceUnlockAllSlots)
+                                pcall(EquipAllFromLists)
+                                pcall(FireShowDataEvent)
+                                return ok and res or nil
+                            end
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end)
+
+    -- ============================================================
+    -- Global helpers
+    -- ============================================================
+    function SetSocialLobbyWeaponSlotId(nSlotIndex, nWeaponItemId)
+        nSlotIndex = tonumber(nSlotIndex); nWeaponItemId = tonumber(nWeaponItemId)
+        if not nSlotIndex or nSlotIndex < 1 or nSlotIndex > WEAPON_SLOTS_MAX then return false, "invalid slot" end
+        if not nWeaponItemId or nWeaponItemId <= 0 then return false, "invalid id" end
+        WEAPON_SLOTS[nSlotIndex] = nWeaponItemId
+        return EquipWeaponToSlot(nWeaponItemId, nSlotIndex)
+    end
+    function SetSocialLobbyAvatarSlotId(nSlotIndex, nItemId)
+        nSlotIndex = tonumber(nSlotIndex); nItemId = tonumber(nItemId)
+        if not nSlotIndex or nSlotIndex < 1 or nSlotIndex > AVATAR_SLOTS_MAX then return false, "invalid slot" end
+        if not nItemId or nItemId <= 0 then return false, "invalid id" end
+        AVATAR_SLOTS[nSlotIndex] = nItemId
+        return EquipAvatarToSlot(nItemId, nSlotIndex)
+    end
+    function SetSocialLobbyPetSlotId(nSlotIndex, nPetId)
+        nSlotIndex = tonumber(nSlotIndex); nPetId = tonumber(nPetId)
+        if not nSlotIndex or nSlotIndex < 1 or nSlotIndex > PET_SLOTS_MAX then return false, "invalid slot" end
+        if not nPetId or nPetId <= 0 then return false, "invalid id" end
+        PET_SLOTS[nSlotIndex] = nPetId
+        return EquipPetToSlot(nPetId, nSlotIndex)
+    end
+    function ReloadSocialLobbyDisplay()
+        ReapplyAndRefresh()
+        pcall(FireAllSlotEvents)
+        return true
+    end
+
+    _G.SetSocialLobbyWeaponSlotId = SetSocialLobbyWeaponSlotId
+    _G.SetSocialLobbyAvatarSlotId = SetSocialLobbyAvatarSlotId
+    _G.SetSocialLobbyPetSlotId    = SetSocialLobbyPetSlotId
+    _G.ReloadSocialLobbyDisplay   = ReloadSocialLobbyDisplay
+    _G.ReapplySocialLobbyDisplay  = ReapplyAndRefresh
+
+    _G.SocialLobbyVehicleSlots = VEHICLE_SLOTS
+    _G.SocialLobbyWeaponSlots  = WEAPON_SLOTS
+    _G.SocialLobbyAvatarSlots  = AVATAR_SLOTS
+    _G.SocialLobbyPetSlots     = PET_SLOTS
+
+    -- ============================================================
+    -- INITIAL APPLY + CONTINUOUS REAPPLY LOOP
+    -- ============================================================
+    pcall(function()
+        ForceUnlockAllSlots()
+        EquipAllFromLists()
+        FireShowDataEvent()
+    end)
+
+    pcall(function()
+        local tt = require("common.time_ticker")
+        if not tt then return end
+        -- Staggered initial fires handle race with server show-data
+        for _, d in ipairs({ 0.1, 0.3, 0.6, 1.0, 1.5, 2.5, 4.0, 6.0 }) do
+            if tt.AddTimerOnce then
+                tt.AddTimerOnce(d, function()
+                    pcall(ReapplyAndRefresh)
+                    pcall(FireAllSlotEvents)
+                end)
+            end
+        end
+        -- Continuous reapply loop — catches every server overwrite
+        if tt.AddTimerOnce then
+            local function tick()
+                pcall(ForceUnlockAllSlots)
+                pcall(EquipAllFromLists)
+                pcall(FireShowDataEvent)
+                tt.AddTimerOnce(1.0, tick)
+            end
+            tt.AddTimerOnce(1.5, tick)
+        end
+    end)
+end)
+--====END VEHICLE SLOTS=============
+pcall(function()
+    -- ========== SETTINGS ==========
+    local FAKE_LEVEL   = 98
+    local FAKE_DAN     = 98
+    local FAKE_SCORE   = 58743
+    local FAKE_LIGHT_UP  = true
+    local FAKE_PERK_ID   = 61980001
+    local REAPPLY_SEC  = 3
+    local MAX_LEVEL    = 100
+
+    -- ========== PER-CURRENCY VALUES (all different) ==========
+    local CURRENCY_VALUES = {
+        gold                 = 93299,
+        ticket               = 954376,
+        diamond              = 759377,
+        fp_token             = 92766,
+        gold_chip            = 23755,
+        gen_ticket           = 738244,
+        eternal_diamond      = 87233,
+        corps_money          = 948222,
+        smelt                = 82721,
+        battle_coin          = 83730,
+        wow_creation_score   = 838309,
+        ugc_advanced_crystal = 83398,
+        carteam_coin_count   = 43287,
+        anchor               = 59376,
+        anchor_origin        = 435365,
+    }
+
+    -- ========== STATE ==========
+    _G.X3Fake = _G.X3Fake or {
+        Installed = true,
+        CurrencyApplied = false,
+        GachaApplied = false,
+        OrigHooks = {},
+    }
+    local X3F = _G.X3Fake
+
+    -- ══════════════════════════════════════════════════════════════════════
+    -- COLLECTION LEVEL / DAN / PERK
+    -- ══════════════════════════════════════════════════════════════════════
+    local function get_collect_module()
+        local mm = _G.ModuleManager
+        if not mm then
+            for _, mod in pairs(package.loaded or {}) do
+                if type(mod) == "table" and mod.GetModule and mod.LobbyModuleConfig
+                    and mod.LobbyModuleConfig.collect_module then
+                    mm = mod
+                    break
+                end
+            end
+        end
+        if mm and mm.GetModule and mm.LobbyModuleConfig then
+            local ok, cm = pcall(mm.GetModule, mm, mm.LobbyModuleConfig.collect_module)
+            if ok and cm then return cm end
+        end
+        for _, mod in pairs(package.loaded or {}) do
+            if type(mod) == "table" and mod.GetLevelDataByScore and mod.GetSeasonLevelByScore then
+                return mod
+            end
+        end
+        return nil
+    end
+
+    local function patch_collect_module(mod)
+        if not mod or rawget(mod, "_BeysaCollectPatched") then return false end
+        rawset(mod, "_BeysaCollectPatched", true)
+
+        if mod.GetLevelDataByScore then
+            rawset(mod, "GetLevelDataByScore", function(self, score, isSeason)
+                return FAKE_LEVEL, "Collection Champion", FAKE_DAN
+            end)
+        end
+        if mod.GetSeasonLevelByScore then
+            rawset(mod, "GetSeasonLevelByScore", function(self, score, seasonId)
+                return FAKE_LEVEL, true, "Collection Champion"
+            end)
+        end
+        if mod.GetCurLevel then
+            rawset(mod, "GetCurLevel", function(self) return FAKE_LEVEL end)
+        end
+        if mod.GetCurDan then
+            rawset(mod, "GetCurDan", function(self) return FAKE_DAN end)
+        end
+
+        if LIGHT_UP then
+            for k, v in pairs(mod) do
+                if type(k) == "string" and type(v) == "function" then
+                    local low = k:lower()
+                    if low:find("perk") or low:find("lightup") or low:find("light_up") then
+                        rawset(mod, k, function(self, ...)
+                            if low:find("id") then return PERK_ID end
+                            return true
+                        end)
+                    end
+                end
+            end
+
+            local perk_getters = {
+                "IsPerkOpen", "IsPerkUnlock", "IsPerkActive", "IsPerkLight",
+                "GetPerkState", "GetPerkStatus", "GetPerkLevel",
+                "IsLightUp", "IsLightUpPerk", "GetLightUpState",
+                "IsCollectionPerkOpen", "IsCollectPerkUnlock", "GetActivePerkId",
+                "GetLightUpEffectId"
+            }
+            for _, name in ipairs(perk_getters) do
+                if type(rawget(mod, name)) == "function" then
+                    rawset(mod, name, function(self, ...)
+                        if name:find("Level") then return FAKE_DAN end
+                        if name:find("Id") then return PERK_ID end
+                        return true
+                    end)
+                end
+            end
+        end
+
+        local cd = rawget(mod, "collect_data")
+        if cd and type(cd) == "table" then
+            rawset(cd, "level", FAKE_LEVEL)
+            rawset(cd, "dan", FAKE_DAN)
+            rawset(cd, "total_score", FAKE_SCORE)
+            rawset(cd, "perk_light", true)
+            rawset(cd, "is_light_up", true)
+            rawset(cd, "perk_open", true)
+            rawset(cd, "active_perk_id", PERK_ID)
+            rawset(cd, "perk_id", PERK_ID)
+        end
+        return true
+    end
+
+    local function hook_collect_handler()
+        pcall(function()
+            local handler = package.loaded["client.network.Protocol.CollectHandler"]
+            if not handler then
+                pcall(require, "client.network.Protocol.CollectHandler")
+                handler = package.loaded["client.network.Protocol.CollectHandler"]
+            end
+            if handler and handler.on_get_collect_sys_main_data_rsp
+                and not rawget(handler, "_BeysaCollectHooked") then
+                rawset(handler, "_BeysaCollectHooked", true)
+                local orig = handler.on_get_collect_sys_main_data_rsp
+                handler.on_get_collect_sys_main_data_rsp = function(err_code, collect_data, param)
+                    if collect_data and type(collect_data) == "table" then
+                        rawset(collect_data, "level", FAKE_LEVEL)
+                        rawset(collect_data, "dan", FAKE_DAN)
+                        rawset(collect_data, "total_score", FAKE_SCORE)
+                        rawset(collect_data, "perk_light", true)
+                        rawset(collect_data, "is_light_up", true)
+                        rawset(collect_data, "perk_open", true)
+                        rawset(collect_data, "active_perk_id", PERK_ID)
+                        rawset(collect_data, "perk_id", PERK_ID)
+                    end
+                    return orig(err_code, collect_data, param)
+                end
+            end
         end)
+    end
+
+    local function inject_role_data()
+        pcall(function()
+            if DataMgr and DataMgr.roleData then
+                if not DataMgr.roleData.brief_collect_data then
+                    DataMgr.roleData.brief_collect_data = {}
+                end
+                local b = DataMgr.roleData.brief_collect_data
+                b.level = FAKE_LEVEL
+                b.dan = FAKE_DAN
+                b.total_score = FAKE_SCORE
+                b.perk_light = true
+                b.is_light_up = true
+                b.perk_open = true
+                b.active_perk_id = PERK_ID
+                b.perk_id = PERK_ID
+            end
+        end)
+    end
+
+    local function refresh_ui(mod)
+        pcall(function() if mod and mod.RefreshView then mod:RefreshView() end end)
+        pcall(function() if mod and mod.OnRefreshView then mod:OnRefreshView() end end)
+        pcall(function() if mod and mod.RefreshMainView then mod:RefreshMainView() end end)
+        pcall(function()
+            if _G.EventDispatcher and _G.EventConst then
+                local ev = _G.EventConst
+                local disp = _G.EventDispatcher
+                if ev.ROLE_INFO_REFRESH then disp:DispatchEvent(ev.ROLE_INFO_REFRESH) end
+                if ev.COLLECT_DATA_REFRESH then disp:DispatchEvent(ev.COLLECT_DATA_REFRESH) end
+            end
+        end)
+    end
+
+    local function apply_collection()
+        hook_collect_handler()
+        local cm = get_collect_module()
+        if cm then patch_collect_module(cm) end
+        for _, mod in pairs(package.loaded or {}) do
+            if type(mod) == "table" and mod.GetLevelDataByScore and mod.GetSeasonLevelByScore then
+                patch_collect_module(mod)
+            end
+        end
+        inject_role_data()
+        refresh_ui(cm)
+    end
+
+    -- ══════════════════════════════════════════════════════════════════════
+    -- CURRENCY (per-field distinct values)
+    -- ══════════════════════════════════════════════════════════════════════
+    local function InstallFakeCurrency()
+        local DM = rawget(_G, "DataMgr")
+        if not DM then return false end
+        if DM.__X3CurrencyHooked then X3F.CurrencyApplied = true; return true end
+
+        if not X3F.OrigHooks.InitRoleData and type(DM.InitRoleData) == "function" then
+            X3F.OrigHooks.InitRoleData = DM.InitRoleData
+        end
+
+        local function ApplyFakeValues()
+            pcall(function()
+                DM.gold                 = CURRENCY_VALUES.gold
+                DM.ticket               = CURRENCY_VALUES.ticket
+                DM.diamond              = CURRENCY_VALUES.diamond
+                DM.fp_token             = CURRENCY_VALUES.fp_token
+                DM.gold_chip            = CURRENCY_VALUES.gold_chip
+                DM.gen_ticket           = CURRENCY_VALUES.gen_ticket
+                DM.eternal_diamond      = CURRENCY_VALUES.eternal_diamond
+                DM.corps_money          = CURRENCY_VALUES.corps_money
+                DM.smelt                = CURRENCY_VALUES.smelt
+                DM.battle_coin          = CURRENCY_VALUES.battle_coin
+                DM.wow_creation_score   = CURRENCY_VALUES.wow_creation_score
+                DM.ugc_advanced_crystal = CURRENCY_VALUES.ugc_advanced_crystal
+                DM.carteam_coin_count   = CURRENCY_VALUES.carteam_coin_count
+                DM.anchor               = CURRENCY_VALUES.anchor
+                DM.anchor_origin        = CURRENCY_VALUES.anchor_origin
+                if DM.roleData then
+                    DM.roleData.bgbg_vip = 1
+                    DM.roleData.level = MAX_LEVEL
+                end
+            end)
+        end
+
+        ApplyFakeValues()
+
+        if X3F.OrigHooks.InitRoleData then
+            DM.InitRoleData = function(roleDataTb)
+                X3F.OrigHooks.InitRoleData(roleDataTb)
+                ApplyFakeValues()
+                pcall(function()
+                    local ES = rawget(_G, "EventSystem")
+                    local ET = rawget(_G, "EVENTTYPE_DATA_MGR")
+                    if ES and ES.postEvent and ET then
+                        local eG = rawget(_G, "EVENTID_DATAMGR_GOLD_CHANGE")
+                        local eD = rawget(_G, "EVENTID_DATAMGR_DIAMOND_CHANGE")
+                        local eT = rawget(_G, "EVENTID_DATAMGR_TICKET_CHANGE")
+                        if eG then ES:postEvent(ET, eG, DM.gold) end
+                        if eD then ES:postEvent(ET, eD, DM.diamond) end
+                        if eT then ES:postEvent(ET, eT, DM.ticket) end
+                    end
+                end)
+            end
+            DM.__X3CurrencyHooked = true
+        end
+
+        X3F.CurrencyApplied = true
+        return true
+    end
+
+    -- ══════════════════════════════════════════════════════════════════════
+    -- GACHA
+    -- ══════════════════════════════════════════════════════════════════════
+    local function InstallFakeGacha()
+        local found = false
+        pcall(function()
+            local MM = rawget(_G, "ModuleManager")
+            if not MM or not MM.GetModule then return end
+            local gachaCfgKeys = { "gacha_module", "GachaModule", "lucky_draw_module" }
+            local gachaMod = nil
+            for _, k in ipairs(gachaCfgKeys) do
+                if MM.LobbyModuleConfig and MM.LobbyModuleConfig[k] then
+                    gachaMod = MM.GetModule(MM.LobbyModuleConfig[k])
+                    if gachaMod then break end
+                end
+            end
+            if not gachaMod then return end
+            found = true
+
+            for _, fnName in ipairs({"GetGachaResultList","GetHistoryList","GetDrawHistory","GetRewardPreview"}) do
+                if type(gachaMod[fnName]) == "function" and not gachaMod["__x3_" .. fnName] then
+                    gachaMod["__x3_" .. fnName] = true
+                    X3F.OrigHooks["Gacha_" .. fnName] = gachaMod[fnName]
+                    local orig = gachaMod[fnName]
+                    gachaMod[fnName] = function(self, ...)
+                        local res = orig(self, ...)
+                        if type(res) == "table" then
+                            pcall(function()
+                                if res.items then
+                                    for _, it in pairs(res.items) do
+                                        if type(it) == "table" and it.bLocked ~= nil then it.bLocked = false end
+                                    end
+                                end
+                            end)
+                        end
+                        return res
+                    end
+                end
+            end
+        end)
+        if found then X3F.GachaApplied = true end
+        return found
+    end
+
+    -- ══════════════════════════════════════════════════════════════════════
+    -- APPLY ALL + SINGLE TICKER
+    -- ══════════════════════════════════════════════════════════════════════
+    apply_collection()
+    InstallFakeCurrency()
+    InstallFakeGacha()
+
+    pcall(function()
+        local ticker = require("common.time_ticker")
+        if ticker and ticker.AddTimerLoop then
+            ticker.AddTimerLoop(REAPPLY_SEC, function()
+                apply_collection()
+                if not X3F.CurrencyApplied then pcall(InstallFakeCurrency) end
+                if not X3F.GachaApplied    then pcall(InstallFakeGacha)    end
+            end, -1, 0)
+        end
+    end)
+
+    -- ══════════════════════════════════════════════════════════════════════
+    -- LEGACY PUBLIC API
+    -- ══════════════════════════════════════════════════════════════════════
+    function _G.X3FakeInstall()
+        pcall(InstallFakeCurrency)
+        pcall(InstallFakeGacha)
+        pcall(apply_collection)
+        X3F.Installed = true
+        return true
+    end
+
+    function _G.X3FakeUninstall()
+        pcall(function()
+            local DM = rawget(_G, "DataMgr")
+            if DM and X3F.OrigHooks.InitRoleData then
+                DM.InitRoleData = X3F.OrigHooks.InitRoleData
+                DM.__X3CurrencyHooked = nil
+            end
+        end)
+        X3F.Installed, X3F.CurrencyApplied, X3F.GachaApplied = false, false, false
+    end
+
+    function _G.X3FakeSetEnabled(enabled)
+        if enabled == true then _G.X3FakeInstall() else _G.X3FakeUninstall() end
+    end
+
+    function _G.InitFakeGachaSystem()
+        return _G.X3FakeInstall()
+    end
+
+    print(string.format(
+        "[Merged] Level=%d Dan=%d PerkID=%s MaxLvl=%d | 15 currencies varied",
+        FAKE_LEVEL, FAKE_DAN, tostring(PERK_ID), MAX_LEVEL))
+end)
+
+-- ==============================================================================
+-- Wrap in IIFE: creates a new function scope with its own 200-local limit
+;(function()
+    if _G.HediyeSahteLoaded then return end
+    _G.HediyeSahteLoaded = true
+
+    _G.HEDIYE_DEBUG = false
+
+    local trace = function(msg)
+        if _G.HEDIYE_DEBUG then
+            local prefix = "[GIFT-HACK] "
+            if _G.BeysaTrace then
+                pcall(_G.BeysaTrace, prefix .. msg)
+            else
+                print(prefix .. msg)
+            end
+        end
+    end
+
+    local later = function(sec, fn)
+        if _G.SetTimer then
+            pcall(_G.SetTimer, sec, fn)
+            return
+        end
+        local ok, ticker = pcall(require, "common.time_ticker")
+        if ok and ticker and ticker.AddTimer then
+            pcall(ticker.AddTimer, sec, fn)
+            return
+        end
+        if _G.Coroutine and _G.WaitForSeconds then
+            pcall(_G.Coroutine, function()
+                _G.WaitForSeconds(sec)
+                pcall(fn)
+            end)
+            return
+        end
+        if _G.AddFrameCallback then
+            local frames = math.max(1, math.floor(sec * 60))
+            local tick = 0
+            local update
+            update = function()
+                tick = tick + 1
+                if tick >= frames then
+                    pcall(fn)
+                else
+                    pcall(_G.AddFrameCallback, update)
+                end
+            end
+            pcall(_G.AddFrameCallback, update)
+        else
+            trace("WARNING: No timer system found. Executing immediately.")
+            pcall(fn)
+        end
+    end
+
+    local GIFT = { hooked = false, installed = false }
+
+    local giftInstall = function()
+        if GIFT.hooked then return end
+
+        local ok, LSG = pcall(require, "client.slua.logic.gift.logic_send_gift")
+        if not ok or type(LSG) ~= "table" or type(LSG.pspace_send_gift_req) ~= "function" then
+            trace("Install Failed: LSG module not found or invalid.")
+            return
+        end
+
+        GIFT.hooked = true
+        trace("Hook installed successfully.")
+
+        -- 1. Bypass Gift List Filters
+        local oAll = LSG.GetAllGiftsConfig
+        if type(oAll) == "function" then
+            LSG.GetAllGiftsConfig = function(...)
+                local t = oAll(...)
+                if type(t) == "table" then
+                    for _, v in pairs(t) do
+                        if type(v) == "table" then
+                            v.devote_cond = nil
+                            v.send_limit = nil
+                            v.daily_limit = nil
+                        end
+                    end
+                end
+                return t
+            end
+        end
+
+        -- 2. Bypass Devote Check
+        LSG.CheckCanDevote = function(giftType, receiver_uid)
+            trace("CheckCanDevote type=" .. tostring(giftType) .. " uid=" .. tostring(receiver_uid) .. " -> FORCED TRUE")
+            return true
+        end
+
+        -- 3. Hook Animations
+        local oAni = LSG.PlayGiftAni
+        if type(oAni) == "function" then
+            LSG.PlayGiftAni = function(giftType, giftCount, ...)
+                trace("PlayGiftAni type=" .. tostring(giftType) .. " x" .. tostring(giftCount))
+                return oAni(giftType, giftCount, ...)
+            end
+        end
+
+        local oPop = LSG.PlayPopularityGiftAnim
+        if type(oPop) == "function" then
+            LSG.PlayPopularityGiftAnim = function(...)
+                local ai = LSG.CurGiftAnimInfo or {}
+                trace("PlayPopularityGiftAnim add=" .. tostring(ai.AddDevote) .. " type=" .. tostring(ai.GiftType))
+                return oPop(...)
+            end
+        end
+
+        -- 4. Infinite Gift Left
+        LSG.gift_left = 999999
+        LSG.GetGiftLeft = function() return 999999 end
+
+        -- 5. Account Anchor Bypass
+        pcall(function()
+            local AAM = ModuleManager.GetModule(ModuleManager.LobbyModuleConfig.AccountAnchorModule)
+            if AAM then
+                AAM.CanSendPopularity = function() return true end
+                AAM.CanSendGift = function() return true end
+            end
+        end)
+
+        -- 6. Override Main Send Function
+        LSG.pspace_send_gift_req = function(uid, gift_type, gift_count, msg, name, gift_source, corps_seq_info, club_params, battle_id, manor_party_params, extendinfo)
+            gift_count = tonumber(gift_count) or 1
+            local info
+            pcall(function() info = LSG.GetGiftData(gift_type) end)
+
+            -- BeysaWallet UC Logic
+            local cost = 0
+            if info and tonumber(info.PriceType) == 2 and tonumber(info.Price) and tonumber(info.Price) > 0 then
+                local has = 0
+                pcall(function() has = tonumber(LSG.GetHallDepotGiftCount(gift_type)) or 0 end)
+                cost = tonumber(info.Price) * math.max(0, gift_count - has)
+            end
+
+            local W = _G.BeysaWallet
+            if cost > 0 and W then
+                if (tonumber(W.uc) or 0) < cost then
+                    trace("Insufficient UC in Wallet. Cost: " .. cost)
+                    pcall(function() LSG.HandleGiftErrorCode(540005, gift_type) end)
+                    return
+                end
+                pcall(function()
+                    W.setUC(W.uc - cost)
+                    if W.save then W.save() end
+                end)
+            end
+
+            trace("Send Req: uid=" .. tostring(uid) .. " type=" .. tostring(gift_type) .. " x" .. tostring(gift_count) .. " uc_cost=" .. tostring(cost))
+
+            later(0.15, function()
+                pcall(function()
+                    local total, rank = 0, 0
+                    pcall(function()
+                        local RIP = require("client.slua.logic.person_space.logic_roleinfo_popularity")
+                        if RIP and RIP._EnsureDetailCache then
+                            local c = RIP._EnsureDetailCache(uid)
+                            if c then
+                                total = tonumber(c.TotalPopularity) or 0
+                                rank = c.DevoteRank or 0
+                            end
+                        end
+                    end)
+
+                    local pr = nil
+                    pcall(function()
+                        local p = DataMgr.roleData.pround_info
+                        if type(p) == "table" then
+                            pr = {}
+                            for k, v in pairs(p) do pr[k] = v end
+                            pr.added_pround = 0
+                        end
+                    end)
+
+                    local rec = (tonumber(LSG.CurRecordUID) == tonumber(uid) and LSG.gift_record) or {}
+
+                    LSG.useRadio = false
+                    LSG.chatContent = ""
+                    LSG.bIsHornFree = false
+
+                    local add = 0
+                    pcall(function() add = (tonumber(info and info.popularity) or 0) * gift_count end)
+
+                    trace("Mock Rsp: add_devote=" .. tostring(add))
+
+                    if type(LSG.CurGiftAnimInfo) == "table" then
+                        LSG.CurGiftAnimInfo.GiftType = gift_type
+                        LSG.CurGiftAnimInfo.GiftCount = gift_count
+                        LSG.CurGiftAnimInfo.AddDevote = add
+                        LSG.CurGiftAnimInfo.UID = uid
+                    else
+                        LSG.CurGiftAnimInfo = {
+                            GiftType = gift_type,
+                            GiftCount = gift_count,
+                            AddDevote = add,
+                            UID = uid
+                        }
+                    end
+
+                    LSG.pspace_send_gift_rsp(0, total, add, rec, rank, {}, gift_type, gift_count, uid, 0, {}, 0, gift_source, pr, battle_id, nil)
+
+                    if type(LSG.PlayPopularityGiftAnim) == "function" then
+                        later(0.05, function()
+                            pcall(LSG.PlayPopularityGiftAnim, gift_type, gift_count)
+                        end)
+                    elseif type(LSG.PlayGiftAni) == "function" then
+                        later(0.05, function()
+                            pcall(LSG.PlayGiftAni, gift_type, gift_count)
+                        end)
+                    end
+                end)
+            end)
+        end
+    end
+
+    pcall(giftInstall)
+    for _, sec in ipairs({ 4.0, 10.0, 20.0, 40.0 }) do
+        later(sec, giftInstall)
+    end
+end)()
+
+-- ==============================================================================
+-- ==============================================================================
+-- ================= FAKE FRIEND INJECTOR (STANDALONE) ==========================
+-- ==============================================================================
+_G.FF = _G.FF or {}
+_G.FF.state = _G.FF.state or { installed = false, profiles = {}, lastInjectAt = 0, injectCount = 0 }
+_G.FF.config = _G.FF.config or {
+    FAKE_UIDS = {
+        523442956, 5587557062, 5818541383, 5249981642, 5216804941,
+        5148652918, 5102101549, 5466455258, 5216953998, 5249175905,
+        559804335, 5194623653, 5143921876, 5120239889, 5586965216,
+        5339192620, 5200865910, 5210029111, 5123160209,
+        534270466, 5207014389, 513620054, 6216039831, 5262171862,
+        5162071436, 552456859, 5494466307, 5353141520, 5702304036, 5219957675, 5169724808, 51529014841, 5248954446, 5758297588,
+    },
+    INJECT_INTERVAL = 8.0,
+    MAX_INJECT_PER_SESSION = 999999,
+    LOBBY_ONLY = false,
+    STAGGER_DELAY = 0.35,
+    PROFILE_CACHE = true,
+}
+
+_G.FF.now = _G.FF.now or function()
+    return (os and os.clock and os.clock()) or 0
+end
+
+_G.FF.inMatch = _G.FF.inMatch or function()
+    local ok, fighting = pcall(function()
+        return GameStatus and GameStatus.IsInFightingStatus and GameStatus.IsInFightingStatus()
+    end)
+    return ok and fighting == true
+end
+
+_G.FF.inLobby = _G.FF.inLobby or function()
+    if _G.FF.inMatch() then return false end
+    local ok, lobby = pcall(function()
+        if UIManager and UIManager.GetUI and UIManager.UI_Config then
+            return UIManager.GetUI(UIManager.UI_Config.Lobby_Main_UIBP) ~= nil
+        end
+        return true
+    end)
+    return ok and lobby == true
+end
+
+_G.FF.getFriendLogic = _G.FF.getFriendLogic or function()
+    local ok, mod = pcall(function()
+        local MM = require("client.module_framework.ModuleManager")
+        return MM.GetModule(MM.CommonModuleConfig.logic_friend)
+    end)
+    if ok and type(mod) == "table" then return mod end
+    return nil
+end
+
+_G.FF.buildProfile = _G.FF.buildProfile or function(uid)
+    local uidStr = tostring(uid)
+    if _G.FF.config.PROFILE_CACHE and _G.FF.state.profiles[uidStr] then
+        return _G.FF.state.profiles[uidStr]
+    end
+    local seed = 0
+    for i = 1, #uidStr do
+        seed = (seed * 31 + uidStr:byte(i)) % 2147483647
+    end
+    local names = { "Sniper", "Ghost", "Reaper", "Viper", "Hawk", "Wolf", "Raven", "Titan", "Phantom", "Falcon", "Kraken", "Ninja" }
+    local suffixes = { "X", "YT", "GG", "OP", "Pro", "R", "Z", "_07", "_99" }
+    local nick = names[(seed % #names) + 1] .. suffixes[(seed % #suffixes) + 1] .. tostring(uid % 1000)
+    if #nick > 16 then nick = nick:sub(1, 16) end
+    local profile = {
+        uid = uid, _uid = uid,
+        nickName = nick, gameName = nick, platName = nick,
+        picUrl = "", headIconUrl = "",
+        sex = (seed % 2) + 1,
+        level = (seed % 70) + 1,
+        cur_avatar_box_id = 0,
+        lastOnlineTime = os.time() - (seed % 3600),
+        isInit = true,
+    }
+    if _G.FF.config.PROFILE_CACHE then
+        _G.FF.state.profiles[uidStr] = profile
+    end
+    return profile
+end
+
+_G.FF.fullInfo = _G.FF.fullInfo or function(uid)
+    local p = _G.FF.buildProfile(uid)
+    return {
+        uid = p.uid, UID = p.uid,
+        name = p.nickName, nickName = p.nickName,
+        picUrl = "", headIconUrl = "",
+        sex = p.sex, level = p.level,
+        cur_avatar_box_id = 0,
+        intimacy = 0, online = 1, is_online = 1,
+        teamState = 0, lastOnlineTime = p.lastOnlineTime, from = 0,
+    }
+end
+
+_G.FF.injectList = _G.FF.injectList or function(friendList)
+    if type(friendList) ~= "table" then friendList = {} end
+    local seen = {}
+    for _, f in ipairs(friendList) do
+        if type(f) == "table" then seen[tostring(f.uid or f.UID)] = true end
+    end
+    for _, id in ipairs(_G.FF.config.FAKE_UIDS) do
+        if not seen[tostring(id)] then
+            table.insert(friendList, _G.FF.fullInfo(id))
+            seen[tostring(id)] = true
+        end
+    end
+    return friendList
+end
+
+_G.FF.staggerNotify = _G.FF.staggerNotify or function()
+    local ok, handler = pcall(function()
+        return require("client.network.Protocol.FriendApplyHandler")
+    end)
+    if not ok or type(handler) ~= "table" then return 0 end
+    if type(handler.on_auto_add_inner_friend_notify) ~= "function" then return 0 end
+    local ticker = _G.Mytimer_ticker
+    if not ticker then pcall(function() ticker = require("common.time_ticker") end) end
+    for i, uid in ipairs(_G.FF.config.FAKE_UIDS) do
+        local delay = i * _G.FF.config.STAGGER_DELAY
+        local function fire()
+            if _G.FF.config.LOBBY_ONLY and not _G.FF.inLobby() then return end
+            pcall(handler.on_auto_add_inner_friend_notify, uid)
+        end
+        if ticker and ticker.AddTimer then
+            pcall(function() ticker.AddTimer(delay, fire) end)
+        else
+            fire()
+        end
+    end
+    return #_G.FF.config.FAKE_UIDS
+end
+
+_G.InstallFakeFriendHook = _G.InstallFakeFriendHook or function()
+    if _G.FF.state.installed then return true end
+    if _G.FF.config.LOBBY_ONLY and not _G.FF.inLobby() then return false end
+    local t = _G.FF.now()
+    if (t - _G.FF.state.lastInjectAt) < _G.FF.config.INJECT_INTERVAL then return false end
+    if _G.FF.state.injectCount >= _G.FF.config.MAX_INJECT_PER_SESSION then
+        return _G.FF.state.installed
+    end
+    local friendLogic = _G.FF.getFriendLogic()
+    if not friendLogic then return false end
+
+    local function hook(name, wrapper)
+        if type(friendLogic[name]) == "function" and not friendLogic["__FFOrig_" .. name] then
+            friendLogic["__FFOrig_" .. name] = friendLogic[name]
+            friendLogic[name] = wrapper
+        end
+    end
+
+    hook("GetFriendList", function(...)
+        local orig = friendLogic.__FFOrig_GetFriendList
+        return _G.FF.injectList(orig and orig(...) or {})
+    end)
+    hook("GetAllFriendList", function(...)
+        local orig = friendLogic.__FFOrig_GetAllFriendList
+        return _G.FF.injectList(orig and orig(...) or {})
+    end)
+    hook("GetFriendData", function(uid, ...)
+        local orig = friendLogic.__FFOrig_GetFriendData
+        local data = orig and orig(uid, ...)
+        if data then return data end
+        for _, id in ipairs(_G.FF.config.FAKE_UIDS) do
+            if tostring(uid) == tostring(id) then return _G.FF.buildProfile(uid) end
+        end
+        return nil
+    end)
+    hook("GetAllFriendData", function(...)
+        local orig = friendLogic.__FFOrig_GetAllFriendData
+        local data = orig and orig(...) or {}
+        for _, id in ipairs(_G.FF.config.FAKE_UIDS) do
+            if not data[id] then data[id] = _G.FF.buildProfile(id) end
+        end
+        return data
+    end)
+    hook("IsMyFriend", function(uid, ...)
+        for _, id in ipairs(_G.FF.config.FAKE_UIDS) do
+            if tostring(uid) == tostring(id) then return true end
+        end
+        local orig = friendLogic.__FFOrig_IsMyFriend
+        return orig and orig(uid, ...) or false
+    end)
+    hook("IsInnerFriend", function(uid, ...)
+        for _, id in ipairs(_G.FF.config.FAKE_UIDS) do
+            if tostring(uid) == tostring(id) then return true end
+        end
+        local orig = friendLogic.__FFOrig_IsInnerFriend
+        return orig and orig(uid, ...) or false
+    end)
+
+    _G.FF.staggerNotify()
+
+    _G.FF.state.installed = true
+    _G.FF.state.lastInjectAt = t
+    _G.FF.state.injectCount = _G.FF.state.injectCount + 1
+    return true
+end
+
+_G.RemoveFakeFriends = _G.RemoveFakeFriends or function()
+    local friendLogic = _G.FF.getFriendLogic()
+    if not friendLogic then return end
+    for _, name in ipairs({
+        "GetFriendList", "GetAllFriendList", "GetFriendData",
+        "GetAllFriendData", "IsMyFriend", "IsInnerFriend",
+    }) do
+        local orig = friendLogic["__FFOrig_" .. name]
+        if orig then
+            friendLogic[name] = orig
+            friendLogic["__FFOrig_" .. name] = nil
+        end
+    end
+    _G.FF.state.installed = false
+    _G.FF.state.injectCount = 0
+end
+
+pcall(function()
+    local ticker = _G.Mytimer_ticker
+    if not ticker then pcall(function() ticker = require("common.time_ticker") end) end
+    if ticker and ticker.AddTimerLoop then
+        ticker.AddTimerLoop(5.0, function() 
+            local logic = _G.FF.getFriendLogic()
+            -- Agar game ne module reset kar diya hai (match ke baad), toh hook dobara lagao
+            if logic and not logic["__FFOrig_GetFriendList"] then
+                _G.FF.state.installed = false
+            end
+            pcall(_G.InstallFakeFriendHook)
+        end, -1, 5.0)
     end
 end)
 -- ==============================================================================
--- ================= KẾT THÚC LOGIC MOD EMOTE ===================================
--- ==============================================================================
-
+-- ================= END FAKE FRIEND INJECTOR ====================================
 -- ============================================================
 -- AUTO FEEDBACK SYSTEM (Telegram) - ALL RANKS SUPPORTED
 -- ============================================================
@@ -20203,8 +22430,6 @@ AutoFeedback.Install()
 -- ============================================================
 -- END AUTO FEEDBACK SYSTEM
 -- ============================================================
-
-
 local class = require("class")
 local CCharacterBase = require("GameLua.GameCore.Framework.CharacterBase")
 local CBRPlayerCharacterBase = class(CCharacterBase, nil, BRPlayerCharacterBase)
