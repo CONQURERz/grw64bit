@@ -4092,7 +4092,7 @@ function _G.InitModMenuTab()
     local FakeTextMap = {
         [999000] = T(" MOD FREE Cẩn Thận Bị Lừa Mod Chủ Quyền", "SAMEER MENU"),
         [999001] = T("HIỂN THỊ (ESP)", "VISUALS (ESP) MENU"),
-  --   [999002] = T("AIMBOT GỐC & ĐẠN MENU", "NATIVE AIMBOT & BULLET TRACK"),
+    [999002] = T("AIMBOT GỐC & ĐẠN MENU", "NATIVE AIMBOT & BULLET TRACK"),
        [999003] = T("AIMBOT ROYAL - CUSTOM ( Aim Gần - Aim Scope )", "CUSTOM AIMBOT (Close & Scope)"),
        [999004] = T("HỖ TRỢ & ĐỒ HỌA", "SUPPORT & GRAPHICS"),
        [999005] = T("MOD SKIN DỄ BỊ", "MOD SKIN (MENU)"),
@@ -4390,7 +4390,7 @@ function _G.InitModMenuTab()
             Category = {
                 { Key = "Cat_ESP", Text = 999001, Stack = StackESP },
                 { Key = "Cat_ESPV2", Text = 999006, Stack = StackESPV2 },
-         --    { Key = "Cat_Aimbot", Text = 999002, Stack = StackAimbot },
+            { Key = "Cat_Aimbot", Text = 999002, Stack = StackAimbot },
                { Key = "Cat_AimbotV2", Text = 999003, Stack = StackAimbotV2 },
                { Key = "Cat_Combat", Text = 999004, Stack = StackCombat },
               { Key = "Cat_Skin", Text = 999005, Stack = StackSkin }
